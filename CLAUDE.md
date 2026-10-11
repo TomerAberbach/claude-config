@@ -4,7 +4,9 @@
 
 # Workflow
 
-- Run individual tests, not the whole test suite
+- Run individual tests while iterating. Before handing back work, run the check
+  the project's instructions name, and the whole test suite only when they say
+  to
 
 # Prose style
 

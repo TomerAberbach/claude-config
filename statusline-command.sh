@@ -87,12 +87,12 @@ fi
 # jj revision info
 jj_seg=""
 if command -v jj &>/dev/null && [ -n "$cwd" ] && [ "$cwd" != "?" ]; then
-  jj_info=$(cd "$cwd" && jj log -r @ --no-graph \
+  jj_info=$(cd "$cwd" && jj log --ignore-working-copy -r @ --no-graph \
     --template 'change_id.short(8) ++ if(bookmarks, " [" ++ bookmarks.join(", ") ++ "]", if(description.first_line(), " \"" ++ description.first_line().substr(0, 30) ++ if(description.first_line().len() > 30, "…", "") ++ "\"", " (no description)"))' \
     2>/dev/null | head -1 | xargs)
 
   if [ -n "$jj_info" ]; then
-    stat_line=$(cd "$cwd" && jj diff -r @ --stat 2>/dev/null | tail -1)
+    stat_line=$(cd "$cwd" && jj diff --ignore-working-copy -r @ --stat 2>/dev/null | tail -1)
     ins=$(echo "$stat_line" | grep -oE '[0-9]+ insertion' | grep -oE '[0-9]+')
     del=$(echo "$stat_line" | grep -oE '[0-9]+ deletion' | grep -oE '[0-9]+')
     delta=""

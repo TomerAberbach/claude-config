@@ -1,15 +1,15 @@
 ---
 name: encapsulate
 description: |
-  Find interface boundaries that leak their implementation and close the leaks,
-  so each module hides one coherent decision behind an interface stated in its
-  callers' terms.
+  Find interface boundaries that leak their implementation or hide too little,
+  and fix them, so each module hides one coherent decision behind a small
+  interface stated in its callers' terms.
 argument-hint: '[file, module, or interface to examine]'
 ---
 
 Find the interface boundaries in the target code that leak their implementation
-and close the leaks, so each module hides one coherent decision behind an
-interface stated in its callers' terms.
+or hide too little, and fix them, so each module hides one coherent decision
+behind a small interface stated in its callers' terms.
 
 # Target
 
@@ -36,6 +36,10 @@ commit has no changes, ask the user which boundary to examine and stop.
 - Ask the object for the answer, not for its parts. Reaching through a returned
   value to its internals binds the caller to a shape it doesn't control. Move
   the behavior to the data instead of pulling the data to the behavior
+- Make each module deep. Compare what the interface requires of a caller (its
+  parameters, preconditions, errors, and call order) with what the module hides.
+  A module is shallow when the two are close. A shallow module adds a name and a
+  call site to every caller and removes no complexity from the callers
 - One decision per module. A module is cohesive when its parts change for the
   same reason and serve the same callers. Parts that serve disjoint callers are
   two modules; two modules that always change together are one
@@ -59,12 +63,13 @@ principles when none fits cleanly.
 2. List the boundaries in the target: each module's exports, each class's public
    methods, each function's signature. For each, write in one sentence the
    decision it hides
-3. Inspect each boundary for leaks (see "Spotting a leak"). A boundary leaks
-   when a caller's correctness depends on something step 2 called hidden
-4. If every boundary already hides its decision, tell the user and stop. Don't
-   manufacture indirection
-5. For each leak, choose a repair (see "Closing a leak") and test it against the
-   principles. Skip repairs that don't clear every one
+3. Inspect each boundary for defects (see "Spotting a defect"). A boundary leaks
+   when a caller's correctness depends on something step 2 called hidden. A
+   boundary is shallow when it requires about as much of a caller as it hides
+4. If every boundary already hides its decision behind a small interface, tell
+   the user and stop. Don't manufacture indirection
+5. For each leak or shallow module, choose a repair (see "Repairing a defect")
+   and test it against the principles. Skip repairs that don't clear every one
 6. Apply the repairs one at a time, updating every caller in the same step.
    After each, run the covering tests or a typecheck to confirm behavior is
    unchanged before moving on. If neither exists, tell the user verification is
@@ -72,10 +77,10 @@ principles when none fits cleanly.
 7. After the last repair, re-read the corrected interfaces end to end and
    confirm each still reads as one coherent guarantee, not a set of unrelated
    additions
-8. Report what changed: the boundaries you corrected, the leak each one had, the
-   new interface, the callers updated, and how you verified behavior held
+8. Report what changed: the boundaries you corrected, the defect each one had,
+   the new interface, the callers updated, and how you verified behavior held
 
-# Spotting a leak
+# Spotting a defect
 
 - A test that must construct internals, stub private collaborators, or assert on
   intermediate state to exercise a public entry point. Awkward tests signal a
@@ -110,10 +115,17 @@ principles when none fits cleanly.
 - Exports used by no caller, or by exactly one caller that immediately wraps
   them. Either the interface is wider than the guarantee or the module has the
   wrong owner
+- Shallow modules:
+  - A function, or each method of a class, that forwards its arguments to one
+    call on another module
+  - Work every caller does around the call, such as building an argument or
+    filling in a default
+  - Modules that callers always invoke in the same sequence to get one result
+  - A parameter every caller passes the same value
 
 These aren't exhaustive. Reason from first principles when none fits cleanly.
 
-# Closing a leak
+# Repairing a defect
 
 - Move the behavior to the data. Replace a chain of accessors with one operation
   on the owner, named for the question being asked. The accessors it replaced
@@ -137,8 +149,13 @@ These aren't exhaustive. Reason from first principles when none fits cleanly.
   logic only one caller uses, push it out
 - Regroup for cohesion. Split a module whose parts serve disjoint callers; merge
   two that always change together. Load `/stratify` when the parts sit at
-  different levels of abstraction, and `/reuse` when closing a leak reveals the
-  same logic in two places
+  different levels of abstraction, and `/reuse` when a repair reveals the same
+  logic in two places
+- Deepen a shallow module. Move the work its callers repeat around each call
+  into the module, and drop the parameters that work supplied. Remove a
+  parameter every caller passes the same value, or make that value its default.
+  Merge modules that callers always invoke in sequence into one operation. If
+  the module still hides nothing, inline it into its callers
 - Keep the change contained. Preserve the old names where they still fit. When
   something moves or is renamed, update its importers and leave no alias or
   re-export. Flag each change to the public API in the report

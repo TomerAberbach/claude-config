@@ -100,8 +100,20 @@
     "type": "command",
     "command": "bash /Users/tomer/.claude/statusline-command.sh"
   },
-  "enabledPlugins": {},
-  "extraKnownMarketplaces": {},
+  "enabledPlugins": {
+    "profiler-md@profiler-md": true
+  },
+  "extraKnownMarketplaces": {
+    "profiler-md": {
+      "source": {
+        "source": "github",
+        "repo": "TomerAberbach/profiler-md",
+        "sparsePaths": [
+          ".claude-plugin"
+        ]
+      }
+    }
+  },
   "spinnerTipsEnabled": false,
   "spinnerVerbs": {
     "mode": "replace",

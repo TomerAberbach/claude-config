@@ -90,6 +90,10 @@ or report.
 - Leaky boundaries and bad coupling: interfaces stated in implementation terms,
   callers that reach through a module, a lower layer importing a higher one,
   generic code branching on a specific case. Load `/encapsulate`
+- Shallow modules: a function or class that forwards each call to another
+  module, an interface that requires about as much of its callers as it hides,
+  work every caller repeats around a call, modules that callers always invoke in
+  the same sequence. Load `/encapsulate`
 - Duplication and multiple sources of truth: one decision implemented twice, one
   value stored or derived in two places, two paths into the same state (such as
   a bulk import that creates invoices without the validation the form runs).
@@ -109,7 +113,7 @@ or report.
   whose naming and shape diverge. Load `/homogenize`
 - Conventions callers must remember: a cache every writer must invalidate, a
   permission check every route must repeat. Propose returning what changed, or a
-  type that makes the check unnecessary
+  type that makes the check unnecessary. Load `/encapsulate`
 - Extra passes: a loop that reruns a deterministic step until its output stops
   changing, a second loop over the orders to sum what the first loop could have
   summed, a date formatted to a string and parsed back
