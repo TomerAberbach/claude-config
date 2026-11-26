@@ -209,5 +209,5 @@ and any proposal or part of one abandoned during implementation, with why.
   regression test for each bug fixed
 - When the code shows a proposal won't work, stop work on it and keep the part
   that works
-- In the last commit, reconcile `CLAUDE.md`, the docs, and the project's skills
-  with the new structure. Load `/reconcile-claude-md` and `/reconcile-skills`
+- In the last commit, reconcile the docs and the project's agent instructions
+  with the new structure. Load `/reconcile-agent-instructions`
