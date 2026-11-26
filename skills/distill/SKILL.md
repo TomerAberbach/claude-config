@@ -1,8 +1,10 @@
 ---
 name: distill
 description: |
-  Distill a body of data into a small artifact that keeps what matters: a
-  research document, code that handles the data, a skill, a schema.
+  Use when asked to reduce a body of data, such as many files, logs, or results,
+  to a small artifact that keeps what matters: a research document, code that
+  handles the data, a skill, a schema. To find repeated work in Claude Code
+  transcripts, use distill-transcripts instead.
 argument-hint: '<data to distill, and what artifact to produce>'
 ---
 

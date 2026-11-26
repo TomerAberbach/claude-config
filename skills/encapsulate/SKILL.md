@@ -1,15 +1,21 @@
 ---
 name: encapsulate
 description: |
-  Find interface boundaries that leak their implementation or hide too little,
-  and fix them, so each module hides one coherent decision behind a small
-  interface stated in its callers' terms.
-argument-hint: '[file, module, or interface to examine]'
+  Use when asked to deepen a module, fix a leaky abstraction, simplify an
+  interface, or move code to the right file, module, layer, or package: find the
+  interface boundaries that leak or hide too little and the misplaced code, and
+  fix them, so each module hides one coherent decision behind a small interface
+  stated in its callers' terms.
+argument-hint: '[file, module, function, or interface to examine or relocate]'
 ---
 
 Find the interface boundaries in the target code that leak their implementation
-or hide too little, and fix them, so each module hides one coherent decision
-behind a small interface stated in its callers' terms.
+or hide too little, and the code in the wrong file, module, layer, or package.
+Fix them, so each module hides one coherent decision behind a small interface
+stated in its callers' terms.
+
+When the arguments ask only to move code, skip the boundary repairs and follow
+the steps for misplaced units.
 
 # Target
 
@@ -47,6 +53,10 @@ commit has no changes, ask the user which boundary to examine and stop.
   depend on general code; the general must never import the specific. When a
   lower layer needs something from above, the caller owns the interface and
   passes an implementation down
+- One home per concept. Code belongs where a reader would look for the concept
+  it serves, beside code that changes for the same reason and serves the same
+  callers. Move code when its misplacement misleads readers or forces a bad
+  dependency. Leave code that is merely not where you would have put it
 - Encapsulate without redesigning. This is refactoring: the boundary moves while
   observable behavior stays the same. Where a caller needs a capability the
   narrowed interface no longer offers, add it as a named operation. Don't expose
@@ -62,23 +72,32 @@ principles when none fits cleanly.
    learn the behavior you must preserve. Note how to run those tests
 2. List the boundaries in the target: each module's exports, each class's public
    methods, each function's signature. For each, write in one sentence the
-   decision it hides
+   decision it hides. For each unit (a file, a class, a function, a type, a
+   constant, a test), name the concept it serves, who calls it, and the module
+   that owns that concept
 3. Inspect each boundary for defects (see "Spotting a defect"). A boundary leaks
    when a caller's correctness depends on something step 2 called hidden. A
-   boundary is shallow when it requires about as much of a caller as it hides
-4. If every boundary already hides its decision behind a small interface, tell
-   the user and stop. Don't manufacture indirection
-5. For each leak or shallow module, choose a repair (see "Repairing a defect")
-   and test it against the principles. Skip repairs that don't clear every one
-6. Apply the repairs one at a time, updating every caller in the same step.
-   After each, run the covering tests or a typecheck to confirm behavior is
-   unchanged before moving on. If neither exists, tell the user verification is
-   by inspection only, then make smaller repairs and re-read each diff
+   boundary is shallow when it requires about as much of a caller as it hides. A
+   unit is misplaced when its home differs from the owner named in step 2 (see
+   "Spotting a misplacement")
+4. If every boundary already hides its decision behind a small interface and
+   every unit is with its concept, tell the user and stop. Don't manufacture
+   indirection or shuffle code to produce a diff
+5. For each leak or shallow module, choose a repair (see "Repairing a defect").
+   For each misplaced unit, pick a destination (see "Moving code"). Test each
+   against the principles, and skip those that don't clear every one
+6. Apply the repairs and moves one at a time, updating every caller in the same
+   step. Make each move separately from any repair to the moved code. After
+   each, run the covering tests or a typecheck to confirm behavior is unchanged
+   before moving on. If neither exists, tell the user verification is by
+   inspection only, then make smaller repairs and re-read each diff
 7. After the last repair, re-read the corrected interfaces end to end and
    confirm each still reads as one coherent guarantee, not a set of unrelated
    additions
 8. Report what changed: the boundaries you corrected, the defect each one had,
-   the new interface, the callers updated, and how you verified behavior held
+   the new interface, the callers updated, and how you verified behavior held.
+   For each move, report where the unit came from, where it went, and why the
+   new home owns it
 
 # Spotting a defect
 
@@ -125,6 +144,34 @@ principles when none fits cleanly.
 
 These aren't exhaustive. Reason from first principles when none fits cleanly.
 
+# Spotting a misplacement
+
+- An import direction violation. The imported code, not the import, is what's
+  misplaced
+- A helper defined inside one feature and imported by another. It belongs in
+  whatever both already depend on, or in the feature that owns it
+- Something placed in `utils`, `helpers`, `common`, or `lib` that only one
+  module imports and that uses that module's vocabulary. Push it down into that
+  module
+- Logic inline in an entry point (a CLI command, a route handler, a UI
+  component, a migration script) that has nothing to do with entry-point
+  concerns and would be tested on its own if it were elsewhere
+- A type, constant, or default declared beside its first consumer when it
+  belongs to another module's interface, so every later consumer imports it
+  across a boundary or copies it
+- A file whose contents no longer match its name, or a name that only repeats
+  its directory (`orders/orderUtils.ts`)
+- A test in a file that doesn't cover the code under test, or a test left behind
+  in the old suite after its subject moved
+- Code in a shared package that adds dependencies to that package for the sake
+  of one consumer
+- A new sibling file added when an existing file already owns the concept
+
+These aren't exhaustive. Reason from first principles when none fits cleanly.
+
+A unit can be in the right file yet at the wrong level of abstraction. Load
+`/stratify` when the fix is extraction rather than a move.
+
 # Repairing a defect
 
 - Move the behavior to the data. Replace a chain of accessors with one operation
@@ -145,12 +192,13 @@ These aren't exhaustive. Reason from first principles when none fits cleanly.
 - Pass collaborators explicitly instead of reaching for globals, and hand out
   copies or read-only views instead of live internal structures
 - Move the code, not just the call. When a caller holds logic belonging to the
-  module, relocate it inside and delete the caller's copy; when a module holds
-  logic only one caller uses, push it out
+  module, move it inside and delete the caller's copy. When a module holds logic
+  only one caller uses, push it out
 - Regroup for cohesion. Split a module whose parts serve disjoint callers; merge
   two that always change together. Load `/stratify` when the parts sit at
-  different levels of abstraction, and `/reuse` when a repair reveals the same
-  logic in two places
+  different levels of abstraction. When a repair reveals the same logic in two
+  places, merge the copies only when they must change together and need no flags
+  to vary by caller
 - Deepen a shallow module. Move the work its callers repeat around each call
   into the module, and drop the parameters that work supplied. Remove a
   parameter every caller passes the same value, or make that value its default.
@@ -159,6 +207,29 @@ These aren't exhaustive. Reason from first principles when none fits cleanly.
 - Keep the change contained. Preserve the old names where they still fit. When
   something moves or is renamed, update its importers and leave no alias or
   re-export. Flag each change to the public API in the report
+
+# Moving code
+
+- Move the whole unit and everything that exists only to serve it: its private
+  helpers, types, constants, tests, and the comments explaining it. Half a move
+  leaves the concept split across two places
+- Move the content unchanged, so the diff reads as a rename. Any edit the new
+  home needs comes after, as its own step
+- Update every reference in the same step. Search the repo for the old path and
+  the old name, including tests, mocks, barrel files, config, and docs. When the
+  moved unit is part of the public API, move it anyway and flag the changed
+  import path in the report
+- Keep names unless the new home makes part of the name redundant:
+  `formatOrderDate` moving into `orders/` becomes `formatDate`
+- Match the destination's conventions: file layout, naming, export style, and
+  import ordering, even where they differ from the source's
+- When no module owns the concept, create one at the layer the principles imply,
+  then move into it. Don't create a package for a single function unless the
+  layering requires it
+- When the destination already holds the same code, decide whether to merge them
+  by the same test as for a repair that reveals the same logic in two places
+- When you can't name the concept a unit serves, its boundary is wrong. Repair
+  the boundary before moving it
 
 # Fixing mistakes
 
@@ -171,3 +242,15 @@ These aren't exhaustive. Reason from first principles when none fits cleanly.
   unchanged: inline it back
 - You split a module and the two halves now import each other: the split was in
   the wrong place. Merge them back and look for a different one
+- A test fails or the typecheck breaks after a move: a reference was missed or
+  the content changed during the move. Diff the moved code against the original.
+  If it isn't identical, restore it and re-apply
+- A circular import appeared after a move: the destination is at the wrong
+  layer. Revert, and either move the unit down to something both sides already
+  depend on or invert the dependency
+- The diff of a move no longer reads as a rename: split it into a pure move and
+  a follow-up edit
+- The new home is a grab bag with no single concept: it's a `utils` by another
+  name. Revert and pick a module you can describe in one sentence
+- References remain to a name that no longer exists: search for it as a string,
+  not only as a symbol, to catch dynamic imports, config, and documentation

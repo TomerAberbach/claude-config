@@ -5,17 +5,6 @@ description: |
   its downstream consumers, fix reported security vulnerabilities, and report
   each dependency held back from latest and why.
 argument-hint: '[dependencies to focus on or extra guidance]'
-allowed-tools:
-  - Bash(pnpm outdated *)
-  - Bash(pnpm audit *)
-  - Bash(pnpm update *)
-  - Bash(pnpm add *)
-  - Bash(pnpm remove *)
-  - Bash(pnpm install *)
-  - Bash(pnpm why *)
-  - Bash(pnpm view *)
-  - Bash(pnpm ls *)
-  - Bash(pnpm dedupe *)
 ---
 
 Upgrade every dependency of this project as far as possible without breaking the

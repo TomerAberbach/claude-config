@@ -1,7 +1,9 @@
 ---
 name: optimize-js-library-size
 description: |
-  Optimize JavaScript library size.
+  Use when asked to reduce the bundle, minified, gzipped, or brotli size of a
+  JavaScript library: measure and optimize its size while preserving its public
+  API.
 argument-hint: '[path to the library or extra guidance]'
 ---
 

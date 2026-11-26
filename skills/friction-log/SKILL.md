@@ -1,21 +1,11 @@
 ---
 name: friction-log
 description: |
-  Attempt a task in a clean-room Claude Code session that has none of this
-  session's context and none of the project's agent instructions, and report
-  the friction log it kept.
+  Use when asked to try a project or its docs as a newcomer, or to find what
+  slows down a fresh agent: attempt a task in a clean-room Claude Code session
+  that has none of this session's context and none of the project's agent
+  instructions, and report the friction log it kept.
 argument-hint: '<task for the clean-room run to attempt>'
-allowed-tools:
-  - Bash(cd *)
-  - Bash(claude -p *)
-  - Bash(mkdir -p *)
-  - Bash(cp -R *)
-  - Bash(jj root *)
-  - Bash(jj workspace add *)
-  - Bash(jj workspace forget *)
-  - Bash(git rev-parse *)
-  - Bash(git worktree add *)
-  - Bash(git worktree remove *)
 ---
 
 Have a Claude Code session that knows nothing about this project (the runner)

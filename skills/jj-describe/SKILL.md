@@ -1,14 +1,10 @@
 ---
 name: jj-describe
 description: |
-  Write a description for the current `jj` commit.
+  Use when asked to write, reword, or update a commit message, title, or
+  description, or before finishing a commit that needs one: describe the current
+  `jj` commit.
 argument-hint: '[extra guidance on the description]'
-allowed-tools:
-  - Bash(jj describe *)
-  - Bash(jj diff *)
-  - Bash(jj log *)
-  - Bash(jj op log *)
-  - Bash(jj undo *)
 ---
 
 Write a description for the current `jj` commit.

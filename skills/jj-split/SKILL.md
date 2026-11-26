@@ -1,19 +1,9 @@
 ---
 name: jj-split
 description: |
-  Split the current `jj` commit into multiple focused, self-contained, easy to
-  review commits.
+  Use when asked to split or break up a commit: split the current `jj` commit
+  into multiple focused, self-contained, easy to review commits.
 argument-hint: '[extra guidance on how to split]'
-allowed-tools:
-  - Bash(jj show *)
-  - Bash(jj log *)
-  - Bash(jj diff *)
-  - Bash(jj describe *)
-  - Bash(jj split *)
-  - Bash(jj new *)
-  - Bash(jj edit *)
-  - Bash(jj describe *)
-  - Bash(jj squash *)
 ---
 
 Split the current `jj` commit into multiple focused, self-contained, easy to

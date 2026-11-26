@@ -1,12 +1,9 @@
 ---
 name: jj-resolve-conflicts
 description: |
-  Resolve conflicts in the current `jj` commit.
+  Use when asked to resolve conflicts, or when files contain conflict markers or
+  a rebase leaves conflicts: resolve the conflicts in the current `jj` commit.
 argument-hint: '[extra guidance on resolving]'
-allowed-tools:
-  - Bash(jj resolve *)
-  - Bash(jj op log *)
-  - Bash(jj undo *)
 ---
 
 Resolve conflicts in the current `jj` commit.

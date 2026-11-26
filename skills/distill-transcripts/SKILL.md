@@ -5,15 +5,6 @@ description: |
   work: skills, scripts, hooks, rules, or fixes to whatever causes the
   repetition.
 argument-hint: '[project directory to read, or a focus area]'
-allowed-tools:
-  - Bash(sh *extract-prompts.sh *)
-  - Bash(sh *extract-actions.sh *)
-  - Bash(sort *)
-  - Bash(cut *)
-  - Bash(wc *)
-  - Bash(awk *)
-  - Bash(uniq *)
-  - Bash(grep *)
 ---
 
 Read the project's transcripts for work that repeats, both the work the user
@@ -62,8 +53,8 @@ the artifact (a proposal list).
 8. For each surviving candidate, choose the remedy. See "Choosing a remedy",
    then "Choosing a level" for the remedies that have one
 9. Report as in "Reporting". Offer to build the ones the user picks: run
-   `/create-skill` for a skill, `/update-config` for a hook or a permission
-   entry, and write a rule, script, or fix yourself
+   `/create-skill` for a skill, `/update-config` for a hook, and write a rule,
+   script, or fix yourself
 
 # Enumerating existing coverage
 
@@ -75,8 +66,8 @@ List what already exists, with a one-line summary of each:
 - Plugin and built-in skills: the ones listed in this session's available-skills
   list
 - Rules: `~/.claude/CLAUDE.md` and every `CLAUDE.md` in the project
-- Hooks and permissions: the `hooks` and `permissions` keys of
-  `~/.claude/settings.json` and the project's `.claude/settings.json`
+- Hooks: the `hooks` key of `~/.claude/settings.json` and the project's
+  `.claude/settings.json`
 - Scripts: the project's `package.json` scripts, `Makefile` targets, and
   whatever it keeps in `scripts/` or `bin/`
 
@@ -220,8 +211,6 @@ Take the first that fits:
 - **A hook** in `settings.json`, when the work should happen every time some
   event occurs, without being asked. The harness runs hooks, but a rule cannot
   guarantee the work happens
-- **A permission entry**, when the repetition is approval prompts rather than
-  work. `/fewer-permission-prompts` already does this. Name it and move on
 - **A skill**, when the task takes an ordered procedure with judgment calls
   worth writing down. Load `/create-skill` for the conventions
 - **An agent definition** in `.claude/agents/`, when the repetition is a prompt
@@ -236,8 +225,8 @@ These aren't exhaustive. Reason from first principles when none fits cleanly.
 
 # Choosing a level
 
-Skills, rules, hooks, and permission entries live at user level or project
-level. Scripts and fixes live in the project.
+Skills, rules, and hooks live at user level or project level. Scripts and fixes
+live in the project.
 
 Project level when the work depends on something in this repository: its build
 commands, directory layout, deploy steps, schema, or its own conventions.

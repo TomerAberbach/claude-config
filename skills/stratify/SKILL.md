@@ -1,8 +1,9 @@
 ---
 name: stratify
 description: |
-  Refactor code so each function, class, and module sits at a single level of
-  abstraction and reads top-down as a narrative.
+  Use when asked to refactor code that is hard to follow, such as a long
+  function or one that mixes levels of detail: make each function, class, and
+  module sit at a single level of abstraction and read top-down as a narrative.
 argument-hint: '[file, module, or function to refactor]'
 ---
 
@@ -113,8 +114,8 @@ none fits cleanly.
   layout. Keep extracted helpers colocated, not scattered across the file
 - Match the surrounding code's conventions: naming, parameter style, and idiom
   of the file you're in, even where they differ from your own defaults
-- When the same extracted logic already exists elsewhere, this is reuse, not a
-  new helper. Load `/reuse` to decide whether to call the existing code instead
+- When the same extracted logic already exists elsewhere, call the existing code
+  instead of adding a helper, unless the two could need to diverge
 
 # Fixing mistakes
 

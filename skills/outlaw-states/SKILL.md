@@ -1,8 +1,9 @@
 ---
 name: outlaw-states
 description: |
-  Remove illegal states from data structures by redesigning their types so the
-  illegal states cannot be represented at all.
+  Use when a type admits impossible field combinations, or when asked to make
+  illegal states unrepresentable, use a discriminated union, or parse instead of
+  validate: redesign the types so the illegal states cannot be represented.
 argument-hint: '[file, type, or data structure to tighten]'
 ---
 

@@ -2,8 +2,7 @@
 
 `SKILL.md` names each operation. This file gives the command or config for it
 per package manager. An operation marked "none" has no equivalent, so skip the
-step that uses it for that manager. Commands outside the pnpm set are not in the
-skill's `allowed-tools`, so each one prompts for permission.
+step that uses it for that manager.
 
 ## Detection
 

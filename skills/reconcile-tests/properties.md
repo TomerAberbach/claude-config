@@ -1,17 +1,4 @@
----
-name: property-based-testing
-description: |
-  Use when writing, reviewing, or modifying property-based tests, such as those
-  using `fast-check`, or when asked to add test coverage.
-paths:
-  - '**/*.test.{js,cjs,mjs,jsx,cjsx,mjsx,ts,cts,mts,tsx,ctsx,mtsx}'
-  - '**/*.spec.{js,cjs,mjs,jsx,cjsx,mjsx,ts,cts,mts,tsx,ctsx,mtsx}'
-  - 'tests/**/*'
-  - 'testing/**/*'
-user-invocable: false
----
-
-Before starting, load `/authoring-tests`.
+# Property-based tests
 
 Follow these principles when writing property-based tests:
 
@@ -28,7 +15,7 @@ Follow these principles when writing property-based tests:
 - Don't constrain an arbitrary unless the constraint is necessary to satisfy the
   property or to resolve a performance problem
 
-# Common properties
+## Common properties
 
 - "Output is always/never X for all inputs". Example: for any number `n`,
   `Math.floor(n)` is an integer
@@ -99,7 +86,7 @@ Follow these principles when writing property-based tests:
 
 These aren't exhaustive. Reason from first principles when none fits.
 
-# `fast-check` tips
+## `fast-check` tips
 
 - Use `fc.clone(arb, count)` to produce multiple equal values instead of
   `structuredClone` or `JSON.parse(JSON.stringify(...))`

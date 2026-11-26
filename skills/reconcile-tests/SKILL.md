@@ -1,13 +1,12 @@
 ---
 name: reconcile-tests
 description: |
-  Add, update, or delete tests for changes in the current commit.
+  Use when asked to add, update, or delete tests, or when changed behavior lacks
+  matching tests: reconcile the tests with the current commit or a named target.
 argument-hint: '[extra guidance or areas to focus on]'
 ---
 
 Add, update, or delete tests for changes made in the current `jj` commit.
-
-Before starting, load `/authoring-tests`.
 
 # Target
 

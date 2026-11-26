@@ -1,7 +1,9 @@
 ---
 name: humanize
 description: |
-  Revise prose for clarity and humanity.
+  Use when asked to reword, tighten, or humanize prose, or when prose such as a
+  README, docs, or UI text sounds AI-written, wordy, or unclear: revise it for
+  clarity and humanity.
 argument-hint: '[file path or text to tighten]'
 ---
 

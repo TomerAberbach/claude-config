@@ -1,16 +1,10 @@
 ---
 name: diagnose-ci
 description: |
-  Diagnose a failing, cancelled, or hanging CI run, explaining why it fails in
-  CI when the same command passes locally.
+  Use when a CI check or GitHub Actions run fails, hangs, or is cancelled, or
+  when a command passes locally but fails in CI: find the cause and the evidence
+  that proves it.
 argument-hint: '<run URL, PR number, or what is failing>'
-allowed-tools:
-  - Bash(gh run *)
-  - Bash(gh pr *)
-  - Bash(gh workflow *)
-  - Bash(gh api *)
-  - Bash(gh repo view *)
-  - Bash(rg *)
 ---
 
 Find the cause of a CI failure and name it, with the evidence that proves it.

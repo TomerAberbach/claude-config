@@ -1,7 +1,9 @@
 ---
 name: refine-context
 description: |
-  Iteratively improve a context document.
+  Use when asked to improve or clarify a prompt, skill, CLAUDE.md, spec, or
+  other document an agent reads: iteratively remove ambiguity, contradiction,
+  and repetition.
 argument-hint: '[file path or document to refine]'
 ---
 

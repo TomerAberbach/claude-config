@@ -1,13 +1,11 @@
 ---
 name: prior-art
 description: |
-  Check a design decision against how comparable real tools solved it, citing a
+  Use when asked how other tools solve a problem or whether a design follows
+  convention: check the design decision against comparable real tools, citing a
   verifiable source for every claim.
 argument-hint:
   '<the decision or artifact to check, e.g. "config precedence order">'
-allowed-tools:
-  - WebFetch
-  - Bash(man *)
 ---
 
 Check the design decision in the target against how comparable real tools

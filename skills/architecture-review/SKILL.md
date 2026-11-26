@@ -4,11 +4,6 @@ description: |
   Review a codebase for structural defects, propose ranked restructurings that
   make it simpler, and apply the ones the user approves.
 argument-hint: '[part of the codebase, commit, or concern to focus on]'
-allowed-tools:
-  - Bash(wc *)
-  - Bash(jj new *)
-  - Bash(jj describe *)
-  - Bash(jj commit *)
 ---
 
 Review the codebase for structural defects, propose ranked restructurings that
@@ -97,15 +92,17 @@ or report.
 - Duplication and multiple sources of truth: one decision implemented twice, one
   value stored or derived in two places, two paths into the same state (such as
   a bulk import that creates invoices without the validation the form runs).
-  Load `/reuse`
+  Merge two copies only when they must change together, the merged code has a
+  precise name, and callers need no flags to vary its behavior
 - Illegal states: booleans and optionals that encode a state machine,
   combinations that the code must guard against. Load `/outlaw-states`
 - Misplaced code: logic in the composition root or a command entry point that
   must be in a domain module, high-level policy mixed into a low-level layer,
-  such as a discount rule inside the database client. Load `/relocate`
+  such as a discount rule inside the database client. Load `/encapsulate`
 - Names: jargon and imported metaphors, one concept under several names, a
-  variable whose name differs from its type's (`client: InvoiceStore`). Load
-  `/concretize`, and `/reconcile-language` when the vocabulary is unsettled
+  variable whose name differs from its type's (`client: InvoiceStore`). Keep
+  metaphors that are the domain's own terms. Load `/reconcile-language` when the
+  vocabulary is unsettled
 - Repeated switches: the same switch over a kind in several files, such as a
   switch over payment method in checkout, refunds, and receipts, which a table
   of one handler per kind would replace

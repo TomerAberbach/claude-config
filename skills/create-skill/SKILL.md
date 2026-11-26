@@ -1,11 +1,15 @@
 ---
 name: create-skill
 description: |
-  Create a new Claude Code skill following the conventions of existing skills.
-argument-hint: '[what the skill should do]'
+  Use when asked to create, rewrite, or restructure a Claude Code skill or its
+  frontmatter, including turning a repeated task into a skill: write it
+  following the conventions of existing skills. Prefer this to skill-creator,
+  except for evals and benchmarks.
+argument-hint: '[what the skill should do, or the skill to change and how]'
 ---
 
-Create a new Claude Code skill following the conventions of existing skills.
+Create, rewrite, or restructure a Claude Code skill following the conventions of
+existing skills.
 
 # Existing skills
 
@@ -17,11 +21,13 @@ Arguments: $ARGUMENTS
 
 # Workflow
 
-1. Identify what the skill should do:
+1. Identify the skill to create or change, and what it should do:
    - The description in the arguments
    - Otherwise, the skill most recently discussed in the conversation
    - If neither exists, ask the user what the skill should do and stop
-2. Decide where the skill lives (ask if unclear from the request):
+2. If the skill exists, read it in full, keep its location, and preserve what
+   the request leaves alone. Otherwise decide where the skill lives (ask if
+   unclear from the request):
    - `~/.claude/skills/<name>/SKILL.md` if useful across projects
    - `<repo>/.claude/skills/<name>/SKILL.md` if it encodes project-specific
      procedures, scripts, or conventions
@@ -29,27 +35,29 @@ Arguments: $ARGUMENTS
 4. Read the one or two existing skills closest in shape to the new one and
    mirror their structure and tone. Mirror the body. Frontmatter follows the
    rules below
-5. Draft the skill (see "Frontmatter" and "Body")
-6. Derive `allowed-tools` (see "Permissions")
-7. Write the skill file and summarize the choices made (location, invocation
-   model, permissions)
-8. Polish the draft (see "Polish")
+5. Draft the skill or the edits (see "Frontmatter" and "Body")
+6. Write the skill file and summarize the choices made (location, invocation
+   model)
+7. Polish the draft (see "Polish")
 
 # Frontmatter
 
 Pick exactly one invocation model:
 
-- User-invoked action (e.g. `jj-split`): Description is a one-sentence summary
-  of what the skill does, shown to the user in skill lists. Always add an
-  `argument-hint` (see "Other fields") and interpolate the arguments in the body
-  (see "Body"), since the user invokes it as a slash command and may pass
-  arguments
-- Auto-loaded guidance (e.g. `authoring-tests`): set `user-invocable: false`
-  plus `paths` globs so the skill loads when matching files are touched.
-  Description starts with "Use when..."
-- Model-invoked task: no flags. The description is the only context Claude has
-  when deciding whether to load the skill, so it must state the trigger: "Use
-  when asked to..." with concrete phrasings
+- Task (the default, e.g. `jj-split`): no flags. Claude or the user invokes it.
+  The description is the only context Claude has when deciding whether to load
+  the skill, so cover the body's whole scope, and name a similar skill to use
+  instead where the two could be confused
+- Command-only: set `disable-model-invocation: true`. Use it only for an action
+  that no skill or agent instruction loads. Description is a one-sentence
+  summary of what the skill does, shown to the user in skill lists
+- Auto-loaded guidance: set `user-invocable: false` plus `paths` globs so the
+  skill loads when matching files are touched. Description starts with "Use
+  when..."
+
+The user can invoke a task or a command-only skill as a slash command and pass
+arguments, so always add an `argument-hint` (see "Other fields") and interpolate
+the arguments in the body (see "Body").
 
 Other fields:
 
@@ -57,8 +65,8 @@ Other fields:
 - `description`: always a `|` block scalar (`description: |`, then the indented
   lines), however short. A plain scalar breaks on a `: ` anywhere inside it,
   since a `: ` parses as a nested mapping and fails to load the frontmatter
-- `argument-hint`: required for user-invoked skills. Text shown after the
-  command name, describing the expected arguments (e.g.
+- `argument-hint`: required for task and command-only skills. Text shown after
+  the command name, describing the expected arguments (e.g.
   `'[file path or text to review]'`). Use `[...]` for optional arguments and
   `<...>` for required ones. Always quote it: an unquoted `[...]` parses as a
   list
@@ -69,12 +77,13 @@ Other fields:
 
 # Body
 
-- Open with the description restated as an imperative instruction
+- Open with what the skill does, restated from the description as an imperative
+  instruction without any trigger
 - Inject dynamic context with `!`-fenced code blocks, which execute at
   invocation time (e.g. `jj show --git` in `jj-split`). Use them for context the
   skill always needs. If the workflow might stop before using the context,
   gather it in a workflow step instead
-- A user-invoked skill interpolates its arguments in the body, either
+- A task or command-only skill interpolates its arguments in the body, either
   `$ARGUMENTS` for free-form input or the named `$<name>` placeholders, so input
   passed to the slash command isn't dropped. Place it after the dynamic context
   and before the workflow so user input can override the defaults. When later
@@ -84,7 +93,7 @@ Other fields:
 - Structure: optional `# Goals` or `# Principles`, then a numbered `# Workflow`,
   then how-to and guideline sections the workflow references
 - Cross-reference related skills instead of duplicating them: "Before starting,
-  load `/authoring-tests`". Verify the referenced skill exists
+  load `/humanize`". Verify the referenced skill exists
 - A project skill may only reference other project skills. A user skill is
   stored in one person's `~/.claude/skills`, so a project skill pointing at one
   sends every other contributor to a skill they lack. Either inline the skill's
@@ -111,19 +120,7 @@ interpolates `jj show --git`, then an `Arguments: $ARGUMENTS` line, then the
 precedence: operate on the target named in the arguments if given. Otherwise
 operate on the changes in the current commit shown above. If there are no
 arguments and the commit has no changes, ask the user what to target and stop.
-See `../reuse/SKILL.md` and `../stratify/SKILL.md`.
-
-# Permissions
-
-1. List every tool use the body requires: Bash commands (including those in
-   `!`-fenced context blocks), `WebFetch` domains, and MCP tools
-2. Drop the ones already allowed by `~/.claude/settings.json` (for project
-   skills, also check the project's `.claude/settings.json`)
-3. Add the rest as `allowed-tools` entries, scoped as narrowly as possible:
-   `Bash(jj split *)`, not `Bash(jj *)`
-4. If a needed tool matches a settings `deny` rule, flag the conflict to the
-   user: deny rules are evaluated before skill `allowed-tools` and block the
-   tool even while the skill is active
+See `../stratify/SKILL.md`.
 
 # Polish
 

@@ -1,23 +1,10 @@
 ---
 name: issue
 description: |
-  Write, fill in, or update a GitHub issue, including an upstream bug report
-  with a minimal reproduction, and judge replies to it.
+  Use when asked to file, draft, fill in, or update a GitHub issue, to report a
+  bug upstream, or to judge a reply to an issue: write an issue a maintainer can
+  act on, with a minimal reproduction for a bug.
 argument-hint: '[issue number, URL, draft file, or what to report]'
-allowed-tools:
-  - Bash(sh *show-repo-issues.sh *)
-  - Bash(sh *show-repo-file.sh *)
-  - Bash(sh *create-repro-project.sh *)
-  - Bash(sh *post-draft.sh *)
-  - Bash(gh issue *)
-  - Bash(gh repo view *)
-  - Bash(gh search *)
-  - Bash(gh api *)
-  - Bash(gh label *)
-  - Bash(gh pr view *)
-  - Bash(npm view *)
-  - Bash(pnpm view *)
-  - Bash(node --input-type=module *)
 ---
 
 Write an issue a maintainer can act on without asking a follow-up question.

@@ -181,6 +181,5 @@ when none does.
   "What belongs"
 - Check the frontmatter fields that are present. Confirm that a skill's `name`
   matches its directory, that the description states what the file does, and
-  that the tool permissions (`allowed-tools` or `tools`) cover what the body
-  runs and no more
+  that a subagent's `tools` cover what the body runs and no more
 - Cross-reference sibling skills instead of restating them

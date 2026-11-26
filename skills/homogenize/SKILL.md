@@ -1,8 +1,10 @@
 ---
 name: homogenize
 description: |
-  Make a set of things (code, prose, config, docs) consistent along a dimension
-  the user names, by picking a canonical form and conforming every member to it.
+  Use when asked to make a set of things (code, prose, config, docs) consistent
+  along a dimension, such as "make these error messages consistent": pick a
+  canonical form and conform every member to it. To align domain terms with a
+  glossary, use reconcile-language instead.
 argument-hint: '<the dimension of consistency> [files or text to homogenize]'
 ---
 
