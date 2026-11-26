@@ -40,8 +40,7 @@ The glossary is `glossary.md` in the current working directory.
   domain-specific meaning
 - Skip the names of modules, classes, and generic programming constructs unless
   they have a domain-specific meaning
-- Stay inside the target. To sweep a term through the whole project, use
-  `/rename-concept`
+- Stay inside the target
 
 # Workflow
 
@@ -66,8 +65,8 @@ The glossary is `glossary.md` in the current working directory.
      word, because the phrasing around the old term may not fit the new one
    - For an identifier, search the project for references to it. If every
      reference is in the target, rename it and update them all. Otherwise leave
-     it and report it as an unfixed alias with a proposal to use
-     `/rename-concept`
+     it and report it as an unfixed alias with a proposal to rename it across
+     the project
    - If you renamed an identifier, run the covering tests or a typecheck to
      confirm behavior is unchanged
 7. Report (see "Reporting") and wait for the user to confirm, reject, or amend

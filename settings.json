@@ -108,9 +108,7 @@
       "source": {
         "source": "github",
         "repo": "TomerAberbach/profiler-md",
-        "sparsePaths": [
-          ".claude-plugin"
-        ]
+        "sparsePaths": [".claude-plugin"]
       }
     }
   },
