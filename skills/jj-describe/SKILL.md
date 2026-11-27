@@ -12,7 +12,7 @@ Write a description for the current `jj` commit.
 # Current commit
 
 ```!
-jj show --git
+~/.claude/scripts/show-commit.sh 2>&1 || true
 ```
 
 # Recent descriptions

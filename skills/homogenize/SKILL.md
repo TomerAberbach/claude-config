@@ -15,7 +15,7 @@ to it without changing what any member means or does.
 # Target
 
 ```!
-jj show --git
+~/.claude/scripts/show-commit.sh 2>&1 || true
 ```
 
 Arguments: $ARGUMENTS

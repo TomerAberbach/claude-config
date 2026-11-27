@@ -12,7 +12,7 @@ review commits.
 # Current commit
 
 ```!
-jj show --git
+~/.claude/scripts/show-commit.sh 2>&1 || true
 ```
 
 $ARGUMENTS

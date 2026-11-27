@@ -14,7 +14,7 @@ top, the mechanism that serves it extracted below.
 # Target
 
 ```!
-jj show --git
+~/.claude/scripts/show-commit.sh 2>&1 || true
 ```
 
 Arguments: $ARGUMENTS

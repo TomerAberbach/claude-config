@@ -14,7 +14,7 @@ them in stages, verify the result, and describe the commit.
 # Target
 
 ```!
-jj show --git
+~/.claude/scripts/show-commit.sh 2>&1 || true
 ```
 
 Arguments: $ARGUMENTS

@@ -13,7 +13,7 @@ Evidence first, then the ask.
 # Target
 
 ```!
-jj show --git
+~/.claude/scripts/show-commit.sh 2>&1 || true
 ```
 
 Arguments: $ARGUMENTS

@@ -15,7 +15,7 @@ which convention the target should follow. Every claim cites a source.
 # Target
 
 ```!
-jj show --git
+~/.claude/scripts/show-commit.sh 2>&1 || true
 ```
 
 Arguments: $ARGUMENTS
