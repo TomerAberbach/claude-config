@@ -30,6 +30,7 @@ the artifact (a proposal list).
    writing its output to a file in the scratchpad directory. It prints one
    tab-separated `project`, `session id`, `timestamp`, `prompt` line per prompt,
    so `wc -l` gives the prompt count and `cut -f2 | sort -u` the session count.
+   A skill invocation prints as `/<name> <arguments>` and an image as `[image]`.
    Pass `--max-chars 900` when the prompts are too long to read whole: it keeps
    each request and marks how much it cut. For a pasted log or a plan, that is
    all you need. Say in the report that you truncated. When the project has no

@@ -1,8 +1,9 @@
 #!/bin/sh
 # Prints one tab-separated line per human prompt in a project's transcripts:
 #   <project>	<session id>	<timestamp>	<prompt, newlines collapsed>
-# Drops subagent turns, hook and command scaffolding, tool results, task
-# notifications, and compaction summaries.
+# A skill invocation prints as "/<name> <arguments>" and an image as "[image]".
+# Drops subagent turns, hook scaffolding, commands Claude Code runs locally, tool
+# results, task notifications, interruption markers, and compaction summaries.
 # Usage: extract-prompts.sh [--all] [--max-chars N] [project directory, default: cwd]
 #   --all          read every project under ~/.claude/projects
 #   --max-chars N  truncate each prompt to N characters, marking how many were cut
@@ -36,12 +37,25 @@ root="$HOME/.claude/projects"
 extract() {
   find "$1" -maxdepth 1 -name '*.jsonl' -exec cat {} + | jq -r \
     --arg proj "$(basename -- "$1")" --argjson max "$max_chars" '
+    def collapse: gsub("\\s+"; " ") | sub("^\\s+"; "") | sub("\\s+$"; "");
+    def scaffolding: test("^\\s*(<(local-command|command-name|command-args|bash-input|bash-stdout|user-prompt-submit-hook|system-reminder|task-notification)|\\[Request interrupted by user|This session is being continued from a previous conversation)");
+    # A command that expands to a prompt starts with command-message. A command
+    # Claude Code runs locally, such as /clear, starts with command-name.
+    def expand_command:
+      if test("^\\s*<command-message>") then
+        [capture("<command-name>(?<v>[^<]*)</command-name>").v,
+         capture("<command-args>(?<v>.*)</command-args>"; "m").v]
+        | join(" ")
+      else . end;
+    def prompt_text:
+      if type == "string" then [{type: "text", text: .}] else . end
+      | map(if .type == "text" then .text | select(scaffolding | not) | expand_command
+            elif .type == "image" then "[image]"
+            else empty end)
+      | join(" ") | collapse;
     select(.type == "user" and .isSidechain != true and .isMeta != true)
-    | select(.message.content | type == "string")
-    | (.message.content | sub("^\\s+"; "") | gsub("\\s+"; " ")) as $text
+    | (.message.content | prompt_text) as $text
     | select($text | length > 0)
-    | select($text | test("^<(local-command|command-message|command-name|command-args|bash-input|bash-stdout|user-prompt-submit-hook|system-reminder|task-notification)") | not)
-    | select($text | test("^This session is being continued from a previous conversation") | not)
     | (if $max > 0 and ($text | length) > $max
        then $text[0:$max] + " …[+\(($text | length) - $max) chars]"
        else $text
