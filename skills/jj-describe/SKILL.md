@@ -24,7 +24,7 @@ jj log -r 'ancestors(@-, 10)' --no-graph -T 'description'
 # Recent descriptions for the changed files
 
 ```!
-jj log -r "latest(::@- & files($(jj diff -r @ --name-only | sed 's/.*/\"&\"/' | paste -sd'|' -)), 10)" --no-graph -T 'description.first_line() ++ "\n"'
+jj log -r "latest(::@- & files($( (jj diff -r @ --name-only | sed 's/.*/\"&\"/'; echo 'none()') | paste -sd'|' -)), 10)" --no-graph -T 'description.first_line() ++ "\n"'
 ```
 
 Arguments: $ARGUMENTS
