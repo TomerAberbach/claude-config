@@ -16,7 +16,7 @@ try {
 
 const fail = problems => {
   console.error(
-    `${path} frontmatter:\n${problems.map(problem => `- ${problem}`).join('\n')}`,
+    `${path}:\n${problems.map(problem => `- ${problem}`).join('\n')}`,
   )
   process.exit(2)
 }
@@ -54,6 +54,21 @@ if (!('name' in fields)) {
   )
 } else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(fields.name)) {
   problems.push(`\`name: ${fields.name}\` is not kebab-case.`)
+}
+
+const body = source.slice(source.indexOf('\n---', 3) + 4)
+const embeddedCommands = [
+  ...body.matchAll(/^[ \t]*```!\s*\n(.*?)\n[ \t]*```[ \t]*$/gms),
+  ...body.matchAll(/(?<=^|\s)!`([^`\n]+)`/gm),
+].map(match => match[1].trim())
+
+for (const command of embeddedCommands) {
+  // A nonzero exit from any embedded command stops the skill from loading
+  if (!command.split('\n').at(-1).includes('||')) {
+    problems.push(
+      `Embedded command has no fallback, so a failure stops the skill from loading. Add \`|| true\` to: ${command}`,
+    )
+  }
 }
 
 if (problems.length) fail(problems)
