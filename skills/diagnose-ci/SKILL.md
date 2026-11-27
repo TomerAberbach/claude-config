@@ -24,19 +24,19 @@ the user which run to diagnose and stop.
 
 # Principles
 
-- The log is the evidence. Read the failing step before forming a theory. Wrong
-  diagnoses come from guessing the error out of the workflow file
+- The log is the evidence. Read the failing step before forming a theory. Don't
+  guess the error from the workflow file
 - "It passes locally" is the finding, not an objection to it. When one command
   passes on one machine and fails on another, their environments differ. Locate
-  the difference, don't patch the symptom
+  the difference instead of patching the symptom
 - A cancelled run is not a failure. Cancellation comes from a concurrency group,
   a sibling matrix leg, a timeout, or a person. Each has a different fix
-- Reproduce before fixing. CI round trips are slow, so a fix you never saw fail
-  is an expensive guess
-- Loosening the check is not the fix unless you can say what the check was wrong
-  to assert. Raising a timeout, retrying a flaky test, pinning to the one node
-  version that passes, committing generated output to satisfy a `--check`: each
-  hides the cause
+- Reproduce before fixing, because a fix for a failure you never reproduced is a
+  guess, and a CI round trip to test it is slow
+- Loosen the check only when you can say what the check was wrong to assert.
+  Raising a timeout, retrying a flaky test, pinning to the one node version that
+  passes, committing generated output to satisfy a `--check`: each hides the
+  cause
 
 # Workflow
 
@@ -76,17 +76,17 @@ For "passes locally, fails in CI", in the order worth checking:
   `node --version` against the leg's `matrix.node` and the `engines` field. When
   one leg fails and its siblings pass, assume this until proven otherwise
 - Install mode. CI installs from a frozen lockfile (`npm ci`,
-  `pnpm install --frozen-lockfile`); you installed mutably. A lockfile stale
+  `pnpm install --frozen-lockfile`), but you installed mutably. A lockfile stale
   against `package.json` fails only in CI, and so does a dependency you
   installed locally and never committed
 - Dirty local tree. Untracked or uncommitted files make the command pass for you
   and fail on a clean checkout. Run `jj st`, and check whether the failing input
   is gitignored or generated
 - Generated files checked, not written. Locally `pnpm format` rewrites files and
-  exits 0; CI runs `--check` and exits nonzero. Lockfiles, snapshots, generated
-  types, and API reports behave the same way. When the format job fails but
-  `pnpm format` is a no-op, CI is checking a file your formatter skips, or
-  checking it under a different config
+  exits 0, but CI runs `--check` and exits nonzero. Lockfiles, snapshots,
+  generated types, and API reports behave the same way. When the format job
+  fails but `pnpm format` is a no-op, CI is checking a file your formatter
+  skips, or checking it under a different config
 - Runner OS. Case-sensitive filesystem, path separators, line endings, missing
   system binaries, a different shell. An import that resolves on macOS and fails
   on `ubuntu-latest` is a filename casing bug
@@ -135,8 +135,8 @@ These aren't exhaustive. Reason from first principles when none fits cleanly.
 
 Match CI's conditions one at a time, cheapest first:
 
-1. Run the workflow file's exact command with its flags, not the friendly alias
-   you normally use
+1. Run the workflow file's exact command with its flags, not the alias you
+   normally use
 2. Switch to the failing leg's toolchain version
 3. Reinstall from the lockfile in frozen mode
 4. Run against a clean checkout of the run's commit in a scratch directory, so

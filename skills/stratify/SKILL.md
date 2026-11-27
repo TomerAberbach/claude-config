@@ -26,13 +26,13 @@ commit has no changes, ask the user what to refactor and stop.
 # Principles
 
 - One altitude per unit. A unit (a function's body, a class's public methods, a
-  module's exports) should speak in one vocabulary: either the domain ("charge
-  the card, email the receipt") or a single layer of mechanism ("advance the
-  cursor, read the varint"), not both. Mechanism sitting amid domain steps
-  signals an extraction: pull a chunk out when it runs a level below the
-  vocabulary around it, so the surrounding unit stays at one altitude
+  module's exports) should use one vocabulary: either the domain ("charge the
+  card, email the receipt") or a single layer of mechanism ("advance the cursor,
+  read the varint"), not both. Mechanism amid domain steps signals an
+  extraction: pull a chunk out when it runs a level below the vocabulary around
+  it
 - Reading a unit descends one level at a time. From its first line it reads as a
-  list of named steps, and each step's "how" lives one level down. A reader
+  list of named steps, and each step's "how" is one level down. A reader
   following the high-level narrative shouldn't need a chunk's internals to
   understand the step. The name states the "what" and the body holds the "how"
 - A name replaces a paragraph, or the boundary is wrong. A well-named helper
@@ -48,11 +48,11 @@ commit has no changes, ask the user what to refactor and stop.
   readability failure. A unit that already reads as a single-altitude narrative
   is done, however long
 - Preserve behavior and public signatures. This is refactoring: a pure move,
-  rename, and regroup, not redesign and not bug-fixing. If you find a bug while
-  mapping altitudes, report it. Don't silently fix it. Keep extracted
-  collaborators private behind the original methods. When a public export moves
-  to a new module, update every importer instead of re-exporting it from the
-  original, and flag the changed import path in the report
+  rename, and regroup, not redesign. If you find a bug while mapping altitudes,
+  report it instead of fixing it. Keep extracted collaborators private behind
+  the original methods. When a public export moves to a new module, update every
+  importer instead of re-exporting it from the original, and flag the changed
+  import path in the report
 
 These principles double as the test for an extraction: make a cut only when it
 clears them all. They aren't exhaustive, so reason from first principles when
@@ -64,7 +64,7 @@ none fits cleanly.
    behavior you must preserve. Note how to run those tests
 2. For each function, class, and module, map its parts to their altitude (see
    "Spotting altitude mixing"): statements within a function, methods within a
-   class, exports within a module. A unit is mixed when domain-level parts sit
+   class, exports within a module. A unit is mixed when domain-level parts are
    beside lower-level mechanism
 3. If every unit already reads top-down at a single altitude, tell the user and
    stop. Don't manufacture extractions
@@ -76,8 +76,7 @@ none fits cleanly.
    more conservative extractions and re-read each diff to confirm the move was
    pure
 6. Once the unit is settled, order the definitions top-down where the language
-   and the file's conventions allow: callers above the callees they invoke, so
-   the file reads as a descent
+   and the file's conventions allow: callers above the callees they invoke
 7. Report what changed: the units refactored, the helpers extracted with their
    names, and how you verified behavior held
 
@@ -88,10 +87,10 @@ none fits cleanly.
   string parsing) inside the same body
 - Section comments that announce a phase: `// build the request`,
   `// now validate`. Each marks a chunk whose name should replace the comment
-- Deep nesting where the inner blocks do lower-level work the outer logic
-  shouldn't have to see
-- A long unit where some lines speak the domain and others speak the runtime,
-  forcing the reader to switch altitude line to line
+- Deep nesting where the inner blocks do lower-level work that should be hidden
+  from the outer logic
+- A long unit where some lines use the domain's vocabulary and others the
+  runtime's, forcing the reader to switch altitude line to line
 - A class whose public methods straddle altitudes: some express the domain role
   the class plays, others expose mechanism a collaborator should own. The
   low-altitude cluster is a class to extract
@@ -109,7 +108,7 @@ none fits cleanly.
   importers of anything that moved. In each case the original site becomes one
   named step among its peers
 - Pass only what the chunk needs and return only what the caller uses. Don't
-  reach through shared mutable state to fake a clean boundary
+  reach through shared mutable state to fake a narrow boundary
 - Place the helper near its caller and below it, following the file's existing
   layout
 - Match the surrounding code's conventions: naming, parameter style, and idiom

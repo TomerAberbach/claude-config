@@ -20,13 +20,12 @@ distill and stop.
 # Principles
 
 - The artifact answers a question. Name the question and who asks it before
-  reading, or the result is a summary of everything and a distillate of nothing
-- Distillation is loss. Choosing what to drop is the work; keeping it all is
-  refusal to do the work
+  reading, or the result is a summary of everything
+- Distillation is loss. Choose what to drop instead of keeping it all
 - Read every item, or state the sampling rule and its limits. A pattern found in
-  the first ten items and asserted over a thousand is a guess
-- Every claim in the artifact traces to something in the data. A claim that
-  traces to nothing is your prior, not the data
+  the first few items and asserted over all of them is a guess
+- Trace every claim in the artifact to something in the data. A claim that
+  traces to nothing is your prior
 
 These aren't exhaustive. Reason from first principles when none fits cleanly.
 
@@ -87,7 +86,7 @@ Keep an item when:
 Drop an item when it's an instance of a pattern already stated, when it's
 context the consumer already has, or when it's true but bears on no decision.
 
-When two sources disagree, neither one wins by default. Say what each holds and
+When two sources disagree, favor neither by default. Say what each holds and
 what would settle it.
 
 Watch for distilling your own output: once you've written a summary, later

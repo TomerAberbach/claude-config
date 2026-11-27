@@ -31,14 +31,14 @@ commit has no changes, ask the user what to tighten and stop.
   rejects combinations of fields, assertions that a variant's fields are
   populated, comments like "only set when status is X", errors thrown from
   branches that "can't happen"
-- Make the type fit the states, not the states fit the type. Count the states
-  the type can represent and the states the program has. When the first exceeds
-  the second, reshape the type until they match. Don't add more guards
+- Make the type fit the states. Count the states the type can represent and the
+  states the program has. When the first exceeds the second, reshape the type
+  until they match. Don't add more guards
 - Parse, don't validate. Check raw input once at the boundary and convert it
   into a type that is proof the check ran, so code past the boundary needs no
   re-checking. A function that inspects data and returns a boolean forces every
-  later reader to trust the check happened; a function that returns a narrower
-  type makes the check impossible to skip
+  later reader to trust the check ran; a function that returns a narrower type
+  makes the check impossible to skip
 - Push the change to where the data is created. Constructing an illegal value
   should fail at the construction site, at compile time where the language
   allows, not at a runtime check downstream. If a tightening moves a guard from
@@ -49,15 +49,15 @@ commit has no changes, ask the user what to tighten and stop.
   observable behavior on valid inputs is unchanged. Unlike a pure refactor, the
   type's shape changes on purpose. Callers that construct or match on the type
   must change
-- Weigh the tightening against the churn. A type touched by half the codebase
-  costs more to reshape than a guard costs to keep. Tighten when the illegal
-  state has caused or plausibly will cause a bug, or when the guards outweigh
-  the churn. Leave a benign representation alone
+- Weigh the tightening against the churn, because a widely used type can cost
+  more to reshape than its guards cost to keep. Tighten when the illegal state
+  has caused or plausibly will cause a bug, or when the guards outweigh the
+  churn. Leave a benign representation alone
 
 These principles double as the test for a tightening: make one only when it
-deletes a guard or an impossible branch AND every valid state remains
-representable. They aren't exhaustive. Reason from first principles when none
-fits cleanly.
+keeps every valid state representable, and also deletes a guard or an impossible
+branch. They aren't exhaustive. Reason from first principles when none fits
+cleanly.
 
 # Workflow
 

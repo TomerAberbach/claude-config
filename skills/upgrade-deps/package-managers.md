@@ -1,6 +1,6 @@
 # Package manager operations
 
-`SKILL.md` names each operation. This file gives the command or config for it
+`SKILL.md` defines each operation. This file lists the command or config for it
 per package manager. An operation marked "none" has no equivalent, so skip it,
 and continue with the rest of the step that uses it.
 
@@ -110,8 +110,8 @@ and continue with the rest of the step that uses it.
 GitHub Actions has no manager or lockfile. Every
 `uses: <owner>/<repo>[/<path>]@<ref>` line in `.github/workflows/*.yml` and in
 local composite actions (`action.yml`) is a dependency. Skip `uses:` lines that
-start with `./` or `docker://`. A pin takes one of three styles, and an upgrade
-keeps the style it found:
+start with `./` or `docker://`. Keep each pin's style when upgrading it. The
+styles are:
 
 - Major tag: `@v4`. Floats within the major, so only a new major is an upgrade
 - Exact tag: `@v4.2.1`

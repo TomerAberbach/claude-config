@@ -50,11 +50,11 @@ commit has no changes, ask the user which boundary to examine and stop.
   same reason and serve the same callers. Parts that serve disjoint callers are
   two modules; two modules that always change together are one
 - Dependencies point toward the stable and the general. Specific features may
-  depend on general code; the general must never import the specific. When a
+  depend on general code, but the general must never import the specific. When a
   lower layer needs something from above, the caller owns the interface and
   passes an implementation down
-- One home per concept. Code belongs where a reader would look for the concept
-  it serves, beside code that changes for the same reason and serves the same
+- One home per concept. Put code where a reader would look for the concept it
+  serves, beside code that changes for the same reason and serves the same
   callers. Move code when its misplacement misleads readers or forces a bad
   dependency. Leave code that is merely not where you would have put it
 - Encapsulate without redesigning. This is refactoring: the boundary moves while
@@ -148,14 +148,14 @@ These aren't exhaustive. Reason from first principles when none fits cleanly.
 
 - An import direction violation. The imported code, not the import, is what's
   misplaced
-- A helper defined inside one feature and imported by another. It belongs in
+- A helper defined inside one feature and imported by another. It must be in
   whatever both already depend on, or in the feature that owns it
 - Something placed in `utils`, `helpers`, `common`, or `lib` that only one
   module imports and that uses that module's vocabulary. Push it down into that
   module
 - Logic inline in an entry point (a CLI command, a route handler, a UI
-  component, a migration script) that has nothing to do with entry-point
-  concerns and would be tested on its own if it were elsewhere
+  component, a migration script) that is unrelated to entry-point concerns and
+  would be tested on its own if it were elsewhere
 - A type, constant, or default declared beside its first consumer when it
   belongs to another module's interface, so every later consumer imports it
   across a boundary or copies it
@@ -187,7 +187,7 @@ A unit can be in the right file yet at the wrong level of abstraction. Load
   single operation that owns both halves. Load `/outlaw-states` when the fix is
   mainly a type redesign
 - Invert the dependency. When a lower layer needs a decision from above, define
-  the interface where the caller lives and pass an implementation in, so the
+  the interface in the caller's layer and pass an implementation in, so the
   general code depends on nothing specific
 - Pass collaborators explicitly instead of reaching for globals, and hand out
   copies or read-only views instead of live internal structures
@@ -244,13 +244,13 @@ A unit can be in the right file yet at the wrong level of abstraction. Load
   the wrong place. Merge them back and look for a different one
 - A test fails or the typecheck breaks after a move: a reference was missed or
   the content changed during the move. Diff the moved code against the original.
-  If it isn't identical, restore it and re-apply
+  If it differs, restore it and re-apply
 - A circular import appeared after a move: the destination is at the wrong
   layer. Revert, and either move the unit down to something both sides already
   depend on or invert the dependency
 - The diff of a move no longer reads as a rename: split it into a pure move and
   a follow-up edit
-- The new home is a grab bag with no single concept: it's a `utils` by another
-  name. Revert and pick a module you can describe in one sentence
+- The new home serves no single concept: it's a `utils` by another name. Revert
+  and pick a module you can describe in one sentence
 - References remain to a name that no longer exists: search for it as a string,
   not only as a symbol, to catch dynamic imports, config, and documentation

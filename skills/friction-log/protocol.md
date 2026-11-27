@@ -16,7 +16,7 @@ one reads as a crashed run.
 Anything that cost you a step you should not have needed:
 
 - Documentation that was missing, wrong, or out of date
-- A command that failed with an error that did not name the fix
+- A command that failed with an error that did not contain the fix
 - A required tool, version, credential, or service stated nowhere
 - A name that meant something other than what it appeared to mean
 - Having to read the implementation to learn something an interface, type, or

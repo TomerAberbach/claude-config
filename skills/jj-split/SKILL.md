@@ -20,8 +20,8 @@ $ARGUMENTS
 # Principles
 
 - One concern per commit: e.g. bug fix, feature, refactor, or config change
-- Each commit passes all checks: format, lint, typecheck, build, test
-- Tests go in the same commit as the code they test
+- Make each commit pass all checks: format, lint, typecheck, build, test
+- Put tests in the same commit as the code they test
 - Never mix refactors with behavioral changes
 - Prefer thin vertical slices, one complete feature end-to-end, over horizontal
   layers

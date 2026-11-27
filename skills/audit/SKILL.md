@@ -24,13 +24,14 @@ no changes, ask the user what to audit and stop.
 
 # Principles
 
-- An audit is a completeness claim, not a sampling. A review says "here is what
-  I noticed"; an audit says "I checked all of these, and here is what failed"
-- The standard comes before the findings. Decide what counts as a failure before
-  looking, so the findings aren't rationalized after the fact
-- Unchecked items are a finding of their own. Disclose every gap in coverage
-- A clean audit is a real outcome. Don't manufacture findings to justify the
-  effort
+- An audit is a completeness claim. A review reports "here is what I noticed".
+  An audit reports "I checked all of these, and here is what failed"
+- Decide what counts as a failure before looking, so the findings aren't
+  rationalized after the fact
+- Disclose every gap in coverage. Report unchecked items as a finding of their
+  own
+- An audit with no failures is a valid outcome. Don't manufacture findings to
+  justify the effort
 
 # Workflow
 

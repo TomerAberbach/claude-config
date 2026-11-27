@@ -344,8 +344,7 @@ exhaustive. Cut a tic the rules don't cover when the same reasoning applies.
 ## Paragraphs
 
 - Cut a paragraph's last sentence when it comments on the paragraph rather than
-  continuing it. If the comment is worth keeping, it belongs in the topic
-  sentence
+  continuing it. If the comment is worth keeping, move it to the topic sentence
   - Bad: "…and the log keeps every branch the resolver took. That is the point:
     those are the failures that never reproduce on a second run"
   - Good: "…and the log keeps every branch the resolver took"

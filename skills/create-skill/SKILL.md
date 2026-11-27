@@ -26,7 +26,7 @@ Arguments: $ARGUMENTS
    - Otherwise, the skill most recently discussed in the conversation
    - If neither exists, ask the user what the skill should do and stop
 2. If the skill exists, read it in full, keep its location, and preserve what
-   the request leaves alone. Otherwise decide where the skill lives (ask if
+   the request leaves alone. Otherwise decide where to store the skill (ask if
    unclear from the request):
    - `~/.claude/skills/<name>/SKILL.md` if useful across projects
    - `<repo>/.claude/skills/<name>/SKILL.md` if it encodes project-specific
@@ -46,7 +46,7 @@ Pick exactly one invocation model:
 
 - Task (the default, e.g. `jj-split`): no flags. Claude or the user invokes it.
   The description is the only context Claude has when deciding whether to load
-  the skill, so cover the body's whole scope, and name a similar skill to use
+  the skill, so cover the body's whole scope. Name a similar skill to use
   instead where the two could be confused
 - Command-only: set `disable-model-invocation: true`. Use it only for an action
   that no skill or agent instruction loads. Description is a one-sentence
@@ -60,7 +60,8 @@ Other fields:
 - `name`: kebab-case, matches the directory name
 - `description`: always a `|` block scalar (`description: |`, then the indented
   lines), however short. A plain scalar breaks on a `: ` anywhere inside it,
-  since a `: ` parses as a nested mapping and fails to load the frontmatter
+  because the `: ` parses as a nested mapping. The frontmatter then fails to
+  load
 - `argument-hint`: required for task and command-only skills, because the user
   can invoke either as a slash command with arguments. Text shown after the
   command name, describing the expected arguments (e.g.
@@ -80,7 +81,7 @@ Other fields:
   invocation time (e.g. `jj show --git` in `jj-split`). Use them for context the
   skill always needs. If the workflow might stop before using the context,
   gather it in a workflow step instead
-- A task or command-only skill interpolates its arguments in the body, either
+- In a task or command-only skill, interpolate the arguments in the body, either
   `$ARGUMENTS` for free-form input or the named `$<name>` placeholders, so input
   passed to the slash command isn't dropped. Place it after the dynamic context
   and before the workflow so user input can override the defaults. When later
@@ -91,7 +92,7 @@ Other fields:
   then how-to and guideline sections the workflow references
 - Cross-reference related skills instead of duplicating them: "Before starting,
   load `/humanize`". Verify the referenced skill exists
-- A project skill may only reference other project skills. A user skill is
+- In a project skill, reference only other project skills. A user skill is
   stored in one person's `~/.claude/skills`, so a project skill pointing at one
   sends every other contributor to a skill they lack. Either inline the skill's
   instructions, or drop the reference. A user skill may reference either, since
@@ -131,8 +132,8 @@ Run each pass in its own subagent. Give that subagent nothing but the path to
 the skill file, the instruction to run the one skill on it, and the instruction
 to be adversarial: assume the draft is unclear until the text proves otherwise.
 Withhold the request that prompted the skill, the reasoning behind the draft,
-and the findings of earlier passes: each pass must read the file cold and judge
-it as a reader who has never seen it would, so gaps that seem filled by
-conversation context surface as gaps.
+and the findings of earlier passes. Each pass must read and judge the file as a
+reader who has never seen it would, so gaps that seem filled by conversation
+context show up as gaps.
 
 Report what each pass changed.

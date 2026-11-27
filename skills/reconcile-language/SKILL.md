@@ -108,7 +108,7 @@ The glossary is `glossary.md` in the current working directory.
 
 Follow these rules and the example.
 
-- Keep each definition to one sentence. For an entity, define what it _is_, not
+- Keep each definition to one sentence. For an entity, define what it is, not
   what it does. **Order** is a request, not "lets customers buy". For an action
   term, define its effect in the domain
 - When the terms cluster by subdomain, lifecycle, or actor, give each cluster

@@ -73,8 +73,8 @@ List what already exists, with a one-line summary of each:
   whatever it keeps in `scripts/` or `bin/`
 
 Count them by kind. The report opens with those counts. Read every summary, and
-the body of anything close to a candidate. A name is not a procedure. Only the
-body describes what it does.
+the body of anything close to a candidate. Only the body describes the
+procedure.
 
 # What counts as repetitive work
 
@@ -88,13 +88,12 @@ A cluster is a candidate when all of these hold:
   come up again
 
 A cluster that meets the last two but holds prompts from only two sessions is
-borderline. Report it in a separate list of weaker candidates. Never drop it
-silently.
+borderline. Report it in a separate list of weaker candidates.
 
-The counts are the argument. A proposal without prompts behind it is your taste,
-presented as evidence.
+Support every proposal with its counts. A proposal without prompts behind it is
+your taste, presented as evidence.
 
-Corrections tell you more than plain requests do. A prompt that corrects what
+Weigh corrections more heavily than plain requests. A prompt that corrects what
 you did ("no, split that into separate commits first") states a procedure the
 user expects and you missed. Several such prompts across sessions form one
 candidate.
@@ -186,7 +185,7 @@ files.
 
 Where an action cluster restates a prompt cluster, merge it into that one as
 evidence of the cost, and report it once. A cluster of failing `uv run ruff`
-calls next to prompts asking to fix formatting is one candidate, not two.
+calls next to prompts asking to fix formatting is one candidate.
 
 An action cluster is weaker evidence than a prompt cluster, because the user
 chose the prompts and you chose the actions. A command run many times may be
@@ -212,12 +211,11 @@ Take the first that fits:
 
 - **Fix the cause.** The work recurs because something is broken or missing: a
   flaky test, a bad default, an error message that contains no fix, a step the
-  build should do itself. Automating around it is the wrong remedy. Propose the
-  repair
+  build should do itself. Propose the repair instead of automating around it
 - **A rule** in `CLAUDE.md`, when the remedy is one line of standing guidance
   with no steps: a tool to prefer, a convention to keep
 - **A script**, when the steps are deterministic and need no judgment. Name
-  where it lives and what invokes it
+  where it goes and what invokes it
 - **A hook** in `settings.json`, when the work should happen every time some
   event occurs, without being asked. The harness runs hooks, but a rule cannot
   guarantee the work happens
@@ -235,16 +233,16 @@ These aren't exhaustive. Reason from first principles when none fits cleanly.
 
 # Choosing a level
 
-Skills, rules, and hooks live at user level or project level. Scripts and fixes
-live in the project.
+Skills, rules, and hooks go at user level or project level. Scripts and fixes go
+in the project.
 
 Project level when the work depends on something in this repository: its build
 commands, directory layout, deploy steps, schema, or its own conventions.
 
 User level when the work depends only on the user's tools and taste, and would
-carry over unchanged to another repository. Transcripts from one project
-undercount a user-level pattern because the same work in other projects is not
-in this sample.
+apply unchanged in another repository. Transcripts from one project undercount a
+user-level pattern because the same work in other projects is not in this
+sample.
 
 When both readings fit, propose user level with the project-specific parts
 passed as arguments, and say so.

@@ -29,18 +29,18 @@ commit has no changes, ask the user what decision to check and stop.
 - Only real, named, checkable tools count. A tool qualifies when you can point
   at its repository, docs, or source. Never invent an authority: no "the
   convention is", no unnamed "most CLIs", no imagined expert, standard, style
-  guide, or survey. An uncited generalization is a fabrication even when it
-  turns out to be true
+  guide, or survey. Treat an uncited generalization as a fabrication even when
+  it turns out to be true
 - Read the artifact, not your memory of it. Fetch the README, the man page, the
   `--help` output, the schema, the source. Recall is for finding candidates, but
   the source determines what they do
-- Three comparables is the minimum. Fewer, and you're reporting one tool's taste
-  as a convention. If you can't find three, say so and describe what you found
-  instead
+- Find at least three comparables. With fewer, the report presents one tool's
+  choice as a convention. If you can't find three, say so and describe what you
+  found instead
 - Disagreement is the finding. Where the comparables split, name the split and
-  what each side optimizes for. A false consensus is worse than none
+  what each side optimizes for. Report no consensus rather than a false one
 - Comparable means same problem, not same domain. A JSON linter and a CSS linter
-  share a config-precedence problem; a JSON linter and a JSON parser don't
+  share a config-precedence problem, but a JSON linter and a JSON parser don't
 - Prior art informs, but it doesn't rule. A deliberate divergence with a stated
   reason is a fine outcome. Say when the convention is worth breaking
 
@@ -59,7 +59,7 @@ commit has no changes, ask the user what decision to check and stop.
    claim"). Record the tool, the answer, and the exact source. Drop any
    candidate whose answer you can't source, and say you dropped it
 5. Compare: group the comparables by answer. Note the majority, the splits, and
-   any answer nobody chose
+   any answer no comparable uses
 6. Rule: does the target match the prevailing answer, sit in a legitimate
    minority, or diverge from all of them? For a divergence, decide whether it's
    deliberate and justified or accidental
@@ -74,7 +74,7 @@ commit has no changes, ask the user what decision to check and stop.
   reaction usually documents why it diverged, naming the trade-off
 - A tool from another ecosystem facing the same question, when the question
   isn't language-specific. Config precedence, exit codes, glob syntax, and flag
-  naming all cross language lines
+  naming all apply across languages
 - Awesome-lists, the ecosystem's registry (npm, crates.io, PyPI), and
   "alternatives to X" pages, to enumerate rather than to conclude
 - The specification, if one exists: POSIX, XDG, SemVer, Conventional Commits. A
@@ -111,7 +111,7 @@ Then a table or list of comparables, one row each: tool, its answer, and the
 source link or path. Follow with:
 
 - The consensus, if there is one, and its size out of how many checked
-- The splits: each group, who's in it, and what it optimizes for
+- The splits: each group, its members, and what it optimizes for
 - The recommendation: keep, change, or diverge deliberately, with the reason. If
   changing, name the concrete edit
 - Coverage: how many comparables you checked, which candidates you dropped and

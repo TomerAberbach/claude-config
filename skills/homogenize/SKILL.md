@@ -32,16 +32,16 @@ determine the set or the dimension, ask the user and stop.
 - One dimension per pass. Conform only the dimension the user named. Other
   inconsistencies you notice go in the report, not in the edits. Mixing
   dimensions makes the change hard to review and easy to get wrong
-- Consistency must preserve meaning. Rewording a message, renaming a test, or
-  reordering keys must not change behavior or a claim. If conforming a member
-  would change its meaning, it is a deliberate exception: leave it and say why
+- Preserve meaning. Rewording a message, renaming a test, or reordering keys
+  must not change behavior or a claim. If conforming a member would change its
+  meaning, it is a deliberate exception: leave it and say why
 - The canonical form comes from the set, not from taste (see "Choosing the
   canonical form"). Invent a new form only when no existing member is fit to
   copy, and say so in the report
 - Membership is a judgment call for borderline things. A thing that
   superficially resembles the set but serves a different purpose is not a
-  member. Conforming it couples unrelated things. When unsure, leave it out and
-  note it
+  member, so conforming it couples unrelated things. When unsure, leave it out
+  and note it
 
 These aren't exhaustive. Reason from first principles when none fits cleanly.
 
@@ -73,7 +73,8 @@ These aren't exhaustive. Reason from first principles when none fits cleanly.
 - Follow the form the user prescribed even when it is the minority, and report
   the scale of the resulting change
 - Otherwise count. When most members already agree, the majority form is
-  canonical. Conforming the few to the many is the smallest, safest change
+  canonical, because conforming the few to the many is the smallest, safest
+  change
 - On a tie, prefer the form that is clearest on its own terms: the one a
   newcomer would understand without seeing the others
 - If the best form needs vocabulary the project doesn't use consistently, stop
@@ -85,6 +86,6 @@ These aren't exhaustive. Reason from first principles when none fits cleanly.
 - A test or typecheck breaks after a rename: you missed a reference or the name
   is used outside the set. Find the other references or restore the original
   name
-- A conformed member now says something false or does something different: the
+- A conformed member now states something false or does something different: the
   member was a borderline non-member or an exception. Revert it and move it to
   the exceptions in the report

@@ -53,7 +53,7 @@ Pick one from the arguments:
 4. Establish the facts in "What a report must contain". Mark as unverified
    anything you could not check. Never guess
 5. For a bug, reduce to a minimal reproduction per "Minimal reproduction". Run
-   it. A repro you have not executed does not go in the issue
+   it, and keep it out of the issue until you have
 6. Write the body per "Body shape", and propose a title per "Title". For a
    reply, follow "Judging a reply" instead. Save the draft to a file whose first
    line is the title as a `# ` heading, followed by the body. A comment draft
@@ -64,18 +64,19 @@ Pick one from the arguments:
 7. Run `/humanize` on the draft file in a subagent. Give the subagent only the
    file path and the instruction to run that one skill on it, revising only the
    prose and leaving the reproduction and every quoted output, error, and
-   version untouched. The subagent must read the draft cold
+   version untouched. The subagent must read the draft without this session's
+   context
 8. Send the draft file with the SendUserFile tool and stop, unless the arguments
-   ask you to post or edit. Never paste the draft into the reply: the file card
-   shows the path, and the user reads the file. Never post a comment, close,
-   label, or assign unless asked
+   ask you to post or edit. Never paste the draft into the reply, because the
+   file card shows the path and the user reads the file. Never post a comment,
+   close, label, or assign unless asked
 9. When asked to file, run `post-draft.sh` (in this skill's directory):
    `post-draft.sh <owner/repo> <draft.md> [--label <name>]...` creates the issue
    from the draft's heading and body, and `--comment-on <n>` posts a headingless
-   draft as a comment. It prints the number, URL, state, and labels of what
-   landed. GitHub silently discards labels from an author without triage access
+   draft as a comment. It prints the number, URL, state, and labels of the
+   result. GitHub silently discards labels from an author without triage access
    to the repo, so the script warns when a requested label is missing. Tell the
-   user, and don't retry: a maintainer must add the label
+   user, and don't retry, because a maintainer must add the label
 10. When asked to update an issue, use
     `gh issue edit <n> --repo <owner/repo> --body-file <path>` with the heading
     stripped from the draft, and
@@ -103,8 +104,8 @@ Cut until removing anything more makes the bug disappear:
 
 1. Strip your application. Nothing from your codebase should remain except the
    call that fails
-2. Remove every dependency but the one you are reporting against. A bug that
-   needs a second package is a finding, and it belongs in the issue
+2. Remove every dependency but the one you are reporting against. If the bug
+   needs a second package, that is a finding, so put it in the issue
 3. Reduce the input to the smallest value that still fails, and note the nearest
    value that passes. The boundary is the diagnosis
 4. Make it runnable as one paste: a single file, exact commands, no scaffolding
@@ -118,13 +119,14 @@ Cut until removing anything more makes the bug disappear:
    `node`
 
 If it will not reduce further, say what you tried and where it stopped
-shrinking. A half-reduced repro with that note beats a link to a private repo.
+shrinking. Include the half-reduced reproduction with that note instead of a
+link to a private repo.
 
 # Body shape
 
 Lead with one sentence naming the defect. Then, in this order: reproduction,
-actual, expected, environment, and only then any theory about the cause. A
-maintainer reading the first three lines should know whether it is their bug.
+actual, expected, environment, and only then any theory about the cause. The
+first three lines must show a maintainer whether it is their bug.
 
 - Separate what you observed from what you infer. Label the theory as a theory
 - Don't offer a patch unless asked. If you have one, link the line you would
@@ -137,30 +139,28 @@ maintainer reading the first three lines should know whether it is their bug.
 
 # Title
 
-A title is a claim, not a topic: name the symptom and the condition that
-triggers it, in the project's own vocabulary. `formatDuration` rounds `999.5ms`
-up to `1s`, not "rounding bug". Skip "bug:" and "issue:" prefixes unless the
-repo's issues use them. Offer one title, plus an alternative when the framing is
-arguable.
+Write the title as a claim: name the symptom and the condition that triggers it,
+in the project's own vocabulary. `formatDuration` rounds `999.5ms` up to `1s`,
+not "rounding bug". Skip "bug:" and "issue:" prefixes unless the repo's issues
+use them. Offer one title, plus an alternative when the framing is arguable.
 
 # Judging a reply
 
 Answer these questions before drafting a response:
 
-- Did they understand the report? If not, the fix is a clearer repro, not a
-  rebuttal
+- Did they understand the report? If not, the fix is a clearer reproduction, not
+  a rebuttal
 - Is their objection right? Check it against the code and the docs instead of
   defending the filing. Say plainly when they are correct
-- What do they want next? A version bump, a smaller repro, a PR, a decision from
-  you. Do that thing
+- What do they want next? A version bump, a smaller reproduction, a PR, a
+  decision from you. Do that thing
 
-Then draft a reply that contains new information: a result, a narrowing, a repro
-they can run. A reply that only restates the issue costs the maintainer a read
-and returns nothing. If it is a "won't fix" you accept, say so and let the
-thread close.
+Then draft a reply that contains new information: a result, a narrowing, a
+reproduction they can run. Don't draft a reply that only restates the issue. If
+it is a "won't fix" you accept, say so and let the thread close.
 
 # Guidelines
 
-- Assume the maintainer is busy and unpaid. Length is a cost you impose
+- Assume the maintainer is busy and unpaid, so keep the issue short
 - Never invent a version, an error message, or an output you did not see
 - Don't editorialize about severity. Show the impact and let them rank it

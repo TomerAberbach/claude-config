@@ -18,11 +18,10 @@ $ARGUMENTS
 
 # Principles
 
-- A resolution preserves the intent of both sides, not just their text. When
-  both sides changed the same logic, produce code that satisfies both intents
-- Never delete a conflict marker without understanding what each side changed
-  and why
-- The resolved commit passes all checks: format, lint, typecheck, build, test
+- Preserve the intent of both sides, not only their text. When both sides
+  changed the same logic, produce code that satisfies both intents
+- Before deleting a conflict marker, understand what each side changed and why
+- Make the resolved commit pass all checks: format, lint, typecheck, build, test
 
 # Workflow
 
@@ -35,13 +34,14 @@ $ARGUMENTS
 4. For each conflicted file:
    - Read the file. Conflicts are materialized with markers (see "Reading
      conflict markers")
-   - If one side should win entirely, run `jj resolve --tool :ours <file>` (side
-     #1) or `jj resolve --tool :theirs <file>` (side #2)
+   - If one side should replace the other entirely, run
+     `jj resolve --tool :ours <file>` (side #1) or
+     `jj resolve --tool :theirs <file>` (side #2)
    - Otherwise edit the file to a merge that preserves both sides' intent and
      remove the markers. When the markers alone are unclear, view each side's
      full file with `jj file show -r <revision> <file>`
-5. Verify all conflicts are gone: `jj resolve --list` should report none and
-   `jj st` should show no conflicted paths
+5. Verify all conflicts are gone: check that `jj resolve --list` reports none
+   and `jj st` shows no conflicted paths
 6. Infer verification commands from the project's files (e.g. `package.json`,
    `Makefile`, CI config) and run them. If there are none, ask the user
 7. jj propagates the resolution to descendants of `@` automatically. Run

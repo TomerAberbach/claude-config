@@ -103,10 +103,9 @@ implementation detail, then change the project's code in the first case and the
 test in the second. Don't loosen or pin the dependency's range as a fix. If you
 find no fix, hold the dependency back as in step 4.4.
 
-A GitHub Actions upgrade runs only in CI, so the local checks never exercise it.
-Verify it against the new version's `action.yml` as `package-managers.md`
-describes, and tell the user in the report that the next CI run is the real
-test.
+A GitHub Actions upgrade runs only in CI. Verify it against the new version's
+`action.yml` as `package-managers.md` describes, and tell the user in the report
+that the next CI run is the real test.
 
 # Reasons to hold back
 

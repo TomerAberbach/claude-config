@@ -20,12 +20,12 @@ attempt and stop.
 
 # Why a clean room
 
-The `Agent` tool does not give one. A subagent inherits the user's global
+The `Agent` tool does not provide one. A subagent inherits the user's global
 `CLAUDE.md`, the project's `CLAUDE.md`, the auto-memory index, and the skill
 list. Every one of those exists to prevent the friction this skill measures, so
 a subagent's log understates it.
 
-`claude --safe-mode` does give one: it disables every `CLAUDE.md`, skill,
+`claude --safe-mode` does provide one: it disables every `CLAUDE.md`, skill,
 plugin, hook, MCP server, and custom agent, while auth, model selection, tools,
 and permissions keep working. The workflow below uses it. Do not substitute the
 `Agent` tool for it.
@@ -43,9 +43,9 @@ and permissions keep working. The workflow below uses it. Do not substitute the
    write goes directly in `<scratch>`, outside the workspace, where the runner
    cannot read it. Create it as in "Creating the workspace". For the report,
    record what the workspace lacks compared to the user's working tree: `.env`
-   files, installed dependencies, build output. A jj or git workspace has none
-   of the ignored files a working tree accumulates, and that is the point. A
-   `cp -R` copy includes them, so say so and expect it to hide friction
+   files, installed dependencies, build output. A jj or git workspace
+   intentionally lacks the ignored files a working tree accumulates. A `cp -R`
+   copy includes them, so say so and expect it to hide friction
 3. Write the brief to `<scratch>/brief.md`. See "Writing the brief"
 4. Tell the user the exact command you are about to run and that the runner
    bypasses permission prompts inside the workspace. Wait for approval
@@ -62,17 +62,17 @@ and permissions keep working. The workflow below uses it. Do not substitute the
    they set a cap. Do not read the runner's output as it streams. Wait for it
 
 6. Read `<scratch>/workspace/friction-log.md`. The protocol has the runner
-   create it even when nothing went wrong, so a missing file means the run died
-   before writing one: report the error from `<scratch>/result.json` and stop.
-   If the run left the task unfinished, use the partial log and say so
+   create it even when nothing went wrong, so a missing file means the run
+   crashed before writing one: report the error from `<scratch>/result.json` and
+   stop. If the run left the task unfinished, use the partial log and say so
 7. Drop the entries with no evidence and sort the rest into the categories in
    "Verifying the log"
 8. Read the `CLAUDE.md` files safe mode hid (the project's and the user's global
    `~/.claude/CLAUDE.md`) and move every entry they would have answered out of
    its category and into a group of its own. An agent that reads them never hits
-   those gaps; a human arriving at the project still does
+   those gaps, but a human arriving at the project still does
 9. Report as in "Reporting"
-10. Offer to remove the workspace once the user has the report, not before: the
+10. Offer to remove the workspace only once the user has the report, because the
     diff the runner left is evidence. `jj abandon friction@ <duplicate>` then
     `jj workspace forget friction`, or
     `git worktree remove --force <scratch>/workspace`, then delete `<scratch>`
@@ -121,9 +121,8 @@ finding. Resist helping.
 
 # Verifying the log
 
-Every entry names a command, a file, an error, or a passage the runner read.
-Drop the ones that do not. An entry without a trigger is an impression, not a
-finding.
+Drop every entry that cites no command, file, error, or passage the runner read.
+An entry without a trigger is an impression.
 
 Sort the rest:
 
