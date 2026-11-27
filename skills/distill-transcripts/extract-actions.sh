@@ -49,7 +49,7 @@ root="$HOME/.claude/projects"
 # A Bash signature is left empty here and filled in by the awk stage. The find
 # recurses because a subagent's transcript is at <session>/subagents/*.jsonl.
 extract() {
-  find "$1" -name '*.jsonl' -exec cat {} + | jq -r \
+  find "$1" -name '*.jsonl' -exec awk 1 {} + | jq -rR \
     --arg proj "$(basename -- "$1")" \
     --argjson max "$max_chars" \
     --argjson agentmax "$agent_chars" '
@@ -58,7 +58,8 @@ extract() {
     def relpath($cwd):
       if $cwd != null and startswith($cwd + "/") then .[($cwd | length) + 1:] else . end;
 
-    if .type == "assistant" then
+    fromjson? | objects
+    | if .type == "assistant" then
       (.cwd // null) as $cwd
       | .sessionId as $sid
       | .timestamp as $ts

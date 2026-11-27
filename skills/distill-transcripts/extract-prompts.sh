@@ -37,7 +37,7 @@ root="$HOME/.claude/projects"
 # Reads the transcripts of one absolute project directory. `find` rather than a
 # glob because project directory names begin with a dash.
 extract() {
-  find "$1" -maxdepth 1 -name '*.jsonl' -exec cat {} + | jq -r \
+  find "$1" -maxdepth 1 -name '*.jsonl' -exec awk 1 {} + | jq -rR \
     --arg proj "$(basename -- "$1")" --argjson max "$max_chars" '
     def collapse: gsub("\\s+"; " ") | sub("^\\s+"; "") | sub("\\s+$"; "");
     def scaffolding: test("^\\s*(<(local-command|command-name|command-args|bash-input|bash-stdout|user-prompt-submit-hook|system-reminder|task-notification)|\\[Request interrupted by user)");
@@ -55,7 +55,8 @@ extract() {
             elif .type == "image" then "[image]"
             else empty end)
       | join(" ") | collapse;
-    select(.isSidechain != true and .isMeta != true and .isCompactSummary != true)
+    fromjson? | objects
+    | select(.isSidechain != true and .isMeta != true and .isCompactSummary != true)
     | (if .type == "user" then .message.content
        # A prompt typed mid-turn is recorded only as an attachment
        elif .type == "attachment" and .attachment.type == "queued_command"
