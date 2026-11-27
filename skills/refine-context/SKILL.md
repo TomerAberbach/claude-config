@@ -23,7 +23,8 @@ commit has no changes, ask the user what to refine and stop.
 
 # Prepare
 
-- Break prose into point form before iterating. One claim per bullet
+- Before iterating, break a paragraph that states independent claims into one
+  bullet per claim. Keep a paragraph whose sentences depend on each other
 
 # Iterate
 
