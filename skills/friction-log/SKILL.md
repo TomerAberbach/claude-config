@@ -76,7 +76,7 @@ and permissions keep working. The workflow below uses it. Do not substitute the
 9. Report as in "Reporting"
 10. Offer to remove the workspace once the user has the report, not before: the
     diff the runner left is evidence. `jj workspace forget friction`, or
-    `git worktree remove <scratch>/workspace`, then delete `<scratch>`
+    `git worktree remove --force <scratch>/workspace`, then delete `<scratch>`
 
 # Writing the brief
 
