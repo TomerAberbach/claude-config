@@ -31,10 +31,10 @@ case "$query" in
       sort -u | cut -f1 | top ;;
   sequences)
     by_time |
-      awk -F'\t' '{ t = $2 FS $8
-                    if ($5 == b[t]) next
-                    if (a[t] != "") print a[t] " > " b[t] " > " $5 "\t" $2
-                    a[t] = b[t]; b[t] = $5 }' |
+      awk -F'\t' '{ thread = $2 FS $8
+                    if ($5 == last[thread]) next
+                    if (before[thread] != "") print before[thread] " > " last[thread] " > " $5 "\t" $2
+                    before[thread] = last[thread]; last[thread] = $5 }' |
       sort -u | cut -f1 | top ;;
   skill-failures)
     awk -F'\t' '$6 == "err" && $7 != ""' "$file" | cut -f5,7 | top ;;
