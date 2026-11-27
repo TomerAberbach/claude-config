@@ -41,13 +41,11 @@ and permissions keep working. The workflow below uses it. Do not substitute the
    will edit files. Make a directory under the scratchpad directory (`<scratch>`
    below) and put the workspace at `<scratch>/workspace`. Everything else you
    write goes directly in `<scratch>`, outside the workspace, where the runner
-   cannot read it. Use `jj workspace add --name friction <scratch>/workspace` in
-   a jj repo, `git worktree add <scratch>/workspace HEAD` in a plain git repo,
-   and `cp -R <root>/. <scratch>/workspace` otherwise. For the report, record
-   what the workspace lacks compared to the user's working tree: `.env` files,
-   installed dependencies, build output. A jj or git workspace has none of the
-   ignored files a working tree accumulates, and that is the point. A `cp -R`
-   copy includes them, so say so and expect it to hide friction
+   cannot read it. Create it as in "Creating the workspace". For the report,
+   record what the workspace lacks compared to the user's working tree: `.env`
+   files, installed dependencies, build output. A jj or git workspace has none
+   of the ignored files a working tree accumulates, and that is the point. A
+   `cp -R` copy includes them, so say so and expect it to hide friction
 3. Write the brief to `<scratch>/brief.md`. See "Writing the brief"
 4. Tell the user the exact command you are about to run and that the runner
    bypasses permission prompts inside the workspace. Wait for approval
@@ -75,8 +73,30 @@ and permissions keep working. The workflow below uses it. Do not substitute the
    those gaps; a human arriving at the project still does
 9. Report as in "Reporting"
 10. Offer to remove the workspace once the user has the report, not before: the
-    diff the runner left is evidence. `jj workspace forget friction`, or
+    diff the runner left is evidence. `jj abandon friction@ <duplicate>` then
+    `jj workspace forget friction`, or
     `git worktree remove --force <scratch>/workspace`, then delete `<scratch>`
+
+# Creating the workspace
+
+Include the user's uncommitted changes.
+
+In a jj repo, run `jj duplicate @`, which prints the change ID of the copy
+(`<duplicate>`). A workspace on `@` itself would go stale when the user edits:
+
+```sh
+jj workspace add --name friction -r <duplicate> <scratch>/workspace
+```
+
+In a plain git repo, run these from the repository root:
+
+```sh
+git worktree add --detach <scratch>/workspace HEAD
+git diff --binary HEAD | git -C <scratch>/workspace apply --allow-empty
+git ls-files -oz --exclude-standard | tar --null -T - -cf - | tar -xf - -C <scratch>/workspace
+```
+
+Otherwise, run `cp -R <root>/. <scratch>/workspace`.
 
 # Writing the brief
 
