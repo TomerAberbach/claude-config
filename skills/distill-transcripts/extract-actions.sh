@@ -18,6 +18,8 @@
 
 set -eu
 
+. "$(dirname -- "$0")/projects.sh"
+
 all=false
 max_chars=120
 agent_chars=900
@@ -35,13 +37,6 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
-
-if [ "$all" = true ] && [ -n "$dir" ]; then
-  echo "--all reads every project; drop the directory argument" >&2
-  exit 2
-fi
-
-root="$HOME/.claude/projects"
 
 # Emits records of these kinds, joined downstream by tool-call id:
 #   U <id> <project> <session> <timestamp> <tool> <signature> <skill> <agent> <detail>
@@ -186,30 +181,8 @@ normalize() {
     }'
 }
 
-# Project directories are resolved and validated before the pipeline, because a
-# pipeline reports only its last command's status.
-if [ "$all" = true ]; then
-  if [ ! -d "$root" ]; then
-    echo "no transcript directory at $root" >&2
-    exit 1
-  fi
-  projects=$(find "$root" -maxdepth 1 -mindepth 1 -type d | sort)
-  if [ -z "$projects" ]; then
-    echo "no transcripts under $root" >&2
-    exit 1
-  fi
-else
-  dir="${dir:-$(pwd)}"
-  # Transcript directories are named for the physical path
-  if [ -d "$dir" ]; then dir=$(cd -- "$dir" && pwd -P); fi
-  projects="$root/$(printf '%s' "$dir" | sed 's/[^a-zA-Z0-9]/-/g')"
-  if [ ! -d "$projects" ]; then
-    echo "no transcript directory for $dir at $projects" >&2
-    exit 1
-  fi
-fi
+projects=$(project_dirs "$all" "$dir")
 
 printf '%s\n' "$projects" | while IFS= read -r project; do
-  [ -n "$project" ] || continue
   extract "$project"
 done | normalize

@@ -12,6 +12,8 @@
 
 set -eu
 
+. "$(dirname -- "$0")/projects.sh"
+
 all=false
 max_chars=0
 dir=
@@ -26,13 +28,6 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
-
-if [ "$all" = true ] && [ -n "$dir" ]; then
-  echo "--all reads every project; drop the directory argument" >&2
-  exit 2
-fi
-
-root="$HOME/.claude/projects"
 
 # Reads the transcripts of one absolute project directory. `find` rather than a
 # glob because project directory names begin with a dash.
@@ -74,29 +69,8 @@ extract() {
     | @tsv'
 }
 
-if [ "$all" = true ]; then
-  if [ ! -d "$root" ]; then
-    echo "no transcript directory at $root" >&2
-    exit 1
-  fi
-  found=false
-  for project in "$root"/*; do
-    [ -d "$project" ] || continue
-    found=true
-    extract "$project"
-  done
-  if [ "$found" = false ]; then
-    echo "no transcripts under $root" >&2
-    exit 1
-  fi
-else
-  dir="${dir:-$(pwd)}"
-  # Transcript directories are named for the physical path
-  if [ -d "$dir" ]; then dir=$(cd -- "$dir" && pwd -P); fi
-  project="$root/$(printf '%s' "$dir" | sed 's/[^a-zA-Z0-9]/-/g')"
-  if [ ! -d "$project" ]; then
-    echo "no transcript directory for $dir at $project" >&2
-    exit 1
-  fi
+projects=$(project_dirs "$all" "$dir")
+
+printf '%s\n' "$projects" | while IFS= read -r project; do
   extract "$project"
-fi
+done
