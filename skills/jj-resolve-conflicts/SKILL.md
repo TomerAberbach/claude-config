@@ -50,23 +50,39 @@ $ARGUMENTS
 
 # Reading conflict markers
 
-jj materializes conflicts as a diff to apply, not two alternatives:
+The `ui.conflict-marker-style` setting selects the marker style. In the `git`
+style, the sections are side #1, the base, and side #2:
 
 ```
-<<<<<<< Conflict 1 of 1
-%%%%%%% Changes from base to side #1
+<<<<<<< side #1
+side #1's version of the region
+||||||| base
+the base version of the region
+=======
+side #2's version of the region
+>>>>>>> side #2
+```
+
+In the `diff` style, one side is a diff from the base and the other is its full
+content:
+
+```
+<<<<<<< conflict 1 of 1
+%%%%%%% diff from: base
+\\\\\\\        to: side #1
 -old line
 +side #1's replacement
-+++++++ Contents of side #2
++++++++ side #2
 side #2's version of the region
->>>>>>> Conflict 1 of 1 ends
+>>>>>>> conflict 1 of 1 ends
 ```
 
-- The `%%%%%%%` section is a diff: lines starting with `-` are the base, lines
-  starting with `+` are side #1's edit, and unprefixed lines are context
-- The `+++++++` section is side #2's full content for the region
-- To resolve, apply side #1's diff to side #2's content, then reconcile the
-  parts that still differ
+In the `snapshot` style, each `+++++++` section is a side's full content and
+each `-------` section is a base's. jj also uses it for a conflict with more
+than two sides when the style is `git`.
+
+To resolve, find what each side changed relative to the base, then write a
+region that makes both changes.
 
 # Fixing mistakes
 
