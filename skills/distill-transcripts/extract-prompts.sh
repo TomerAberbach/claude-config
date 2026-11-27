@@ -37,9 +37,10 @@ root="$HOME/.claude/projects"
 # Reads the transcripts of one absolute project directory. `find` rather than a
 # glob because project directory names begin with a dash.
 extract() {
-  find "$1" -maxdepth 1 -name '*.jsonl' -exec awk 1 {} + | jq -rR \
+  find "$1" -maxdepth 1 -name '*.jsonl' -exec grep -h '' {} + | jq -rR \
     --arg proj "$(basename -- "$1")" --argjson max "$max_chars" '
-    def collapse: gsub("\\s+"; " ") | sub("^\\s+"; "") | sub("\\s+$"; "");
+    # Splitting is several times faster than a regex
+    def collapse: [split("\n")[] | split("\t")[] | split("\r")[] | split(" ")[] | select(. != "")] | join(" ");
     def scaffolding: test("^\\s*(<(local-command|command-name|command-args|bash-input|bash-stdout|user-prompt-submit-hook|system-reminder|task-notification)|\\[Request interrupted by user)");
     # A command that expands to a prompt starts with command-message. A command
     # Claude Code runs locally, such as /clear, starts with command-name.

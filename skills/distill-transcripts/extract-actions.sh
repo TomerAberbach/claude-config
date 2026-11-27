@@ -48,13 +48,15 @@ root="$HOME/.claude/projects"
 #   E <id>
 # A Bash signature is the start of the command here, its newlines replaced by ";",
 # and the awk stage reduces it. The find recurses because a subagent's transcript
-# is at <session>/subagents/*.jsonl.
+# is at <session>/subagents/*.jsonl. The grep drops lines jq would parse and
+# discard, and ends every file with a newline.
 extract() {
-  find "$1" -name '*.jsonl' -exec awk 1 {} + | jq -rR \
+  find "$1" -name '*.jsonl' -exec grep -hE '"type": ?"tool_use"|"is_error": ?true' {} + | jq -rR \
     --arg proj "$(basename -- "$1")" \
     --argjson max "$max_chars" \
     --argjson agentmax "$agent_chars" '
-    def collapse: gsub("\\s+"; " ") | sub("^\\s+"; "") | sub("\\s+$"; "");
+    # Splitting is several times faster than a regex
+    def collapse: [split("\n")[] | split("\t")[] | split("\r")[] | split(" ")[] | select(. != "")] | join(" ");
     def clip($n): if $n > 0 and (length > $n) then .[0:$n] + "…" else . end;
     # Falls back to the working directory when no ancestor is the project
     def project_root:
