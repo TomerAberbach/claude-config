@@ -146,20 +146,24 @@ threshold.
 
 - `sessions`: sessions spanned per signature. This is the primary table, because
   the threshold counts sessions
-- `failures`: failures per signature. A command that errors in session after
-  session indicates a broken default, a missing dependency, or a missing wrapper
+- `failures`: sessions with a failed call per signature. A command that errors
+  in session after session indicates a broken default, a missing dependency, or
+  a missing wrapper
 - `first-reads`: files opened at the start of a session's main thread. A file
   read first in many sessions is context to add to `CLAUDE.md` or to a document
   `CLAUDE.md` links
 - `sequences`: three signatures in a row, with consecutive repeats collapsed,
   counted once per session. A sequence that recurs across sessions is a
   procedure worth writing down
-- `skill-failures`: failures per signature and running skill. A skill whose
-  calls fail is a skill to amend
+- `skill-failures`: sessions with a failed call per signature and running skill.
+  A skill whose calls fail is a skill to amend
 
-To read a cluster once counting has selected it, pass `signature` and the
-signature as a third argument, such as `'Bash:uv run pytest'`. Pipe it through
-`head -40`.
+Once counting has selected a cluster, pass `signature` and the signature as a
+third argument, such as `'Bash:uv run pytest'`. It prints the session, error,
+skill, and detail of each call. To read the calls, pipe it through `head -40`.
+To count them, pipe it through `wc -l`. To count the failures, pipe it through
+`cut -f2 | grep -c err`, or for a `skill-failures` row,
+`cut -f2,3 | tr '\t' ' ' | grep -cxF 'err <skill>'`.
 
 Thresholds match the prompt side: three or more sessions, with two sessions
 borderline.
@@ -265,8 +269,8 @@ Then the proposals from the prompts, most prompts first, each as:
 Then, under a heading of its own, the proposals that rest on actions alone. The
 user never asked for these, so each one opens with the evidence:
 
-- The signature or sequence, and its counts: `N calls across M sessions`, plus
-  `K failed` where any did
+- The signature and its counts: `N calls across M sessions`, plus `K failed`
+  where any did. For a sequence, `M sessions`
 - Two or three lines from column 9, quoted, or from column 5 where column 9 is
   empty
 - What the pattern indicates, in one line: the missing context, the missing
