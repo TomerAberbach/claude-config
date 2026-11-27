@@ -277,6 +277,6 @@ Then the borderline list, one line each. Close with:
 
 - Candidates dropped as covered, one line each with what covers them
 - Action clusters merged into a prompt proposal, one line each
-- What the sample misses: prompts you could not classify, tool calls whose
-  signature was too coarse to cluster, and other projects' transcripts you did
-  not read
+- What the sample misses: prompts you could not classify, answers to
+  AskUserQuestion, which the prompt extract excludes, tool calls whose signature
+  was too coarse to cluster, and other projects' transcripts you did not read

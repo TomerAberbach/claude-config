@@ -3,7 +3,8 @@
 #   <project>	<session id>	<timestamp>	<prompt, newlines collapsed>
 # A skill invocation prints as "/<name> <arguments>" and an image as "[image]".
 # Drops subagent turns, hook scaffolding, commands Claude Code runs locally, tool
-# results, task notifications, interruption markers, and compaction summaries.
+# results (including answers to AskUserQuestion), task notifications,
+# interruption markers, and compaction summaries.
 # Usage: extract-prompts.sh [--all] [--max-chars N] [project directory, default: cwd]
 #   --all          read every project under ~/.claude/projects
 #   --max-chars N  truncate each prompt to N characters, marking how many were cut
@@ -53,8 +54,13 @@ extract() {
             elif .type == "image" then "[image]"
             else empty end)
       | join(" ") | collapse;
-    select(.type == "user" and .isSidechain != true and .isMeta != true and .isCompactSummary != true)
-    | (.message.content | prompt_text) as $text
+    select(.isSidechain != true and .isMeta != true and .isCompactSummary != true)
+    | (if .type == "user" then .message.content
+       # A prompt typed mid-turn is recorded only as an attachment
+       elif .type == "attachment" and .attachment.type == "queued_command"
+         and .attachment.origin.kind == "human" then .attachment.prompt
+       else empty end
+       | prompt_text) as $text
     | select($text | length > 0)
     | (if $max > 0 and ($text | length) > $max
        then $text[0:$max] + " …[+\(($text | length) - $max) chars]"
