@@ -40,7 +40,8 @@ case "$query" in
     awk -F'\t' '$6 == "err" && $7 != ""' "$file" | cut -f5,7 | top ;;
   signature)
     signature="${3:?signature needs a signature, such as 'Bash:uv run pytest'}"
-    awk -F'\t' -v sig="$signature" '$5 == sig' "$file" | cut -f2,6,7,9 ;;
+    # awk expands escapes in a -v value but not in ENVIRON
+    signature="$signature" awk -F'\t' '$5 == ENVIRON["signature"]' "$file" | cut -f2,6,7,9 ;;
   agents)
     awk -F'\t' '$4 == "Agent"' "$file" | cut -f2,5,9 ;;
   *)
