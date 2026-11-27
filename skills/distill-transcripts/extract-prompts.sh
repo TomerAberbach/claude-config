@@ -38,7 +38,7 @@ extract() {
   find "$1" -maxdepth 1 -name '*.jsonl' -exec cat {} + | jq -r \
     --arg proj "$(basename -- "$1")" --argjson max "$max_chars" '
     def collapse: gsub("\\s+"; " ") | sub("^\\s+"; "") | sub("\\s+$"; "");
-    def scaffolding: test("^\\s*(<(local-command|command-name|command-args|bash-input|bash-stdout|user-prompt-submit-hook|system-reminder|task-notification)|\\[Request interrupted by user|This session is being continued from a previous conversation)");
+    def scaffolding: test("^\\s*(<(local-command|command-name|command-args|bash-input|bash-stdout|user-prompt-submit-hook|system-reminder|task-notification)|\\[Request interrupted by user)");
     # A command that expands to a prompt starts with command-message. A command
     # Claude Code runs locally, such as /clear, starts with command-name.
     def expand_command:
@@ -53,7 +53,7 @@ extract() {
             elif .type == "image" then "[image]"
             else empty end)
       | join(" ") | collapse;
-    select(.type == "user" and .isSidechain != true and .isMeta != true)
+    select(.type == "user" and .isSidechain != true and .isMeta != true and .isCompactSummary != true)
     | (.message.content | prompt_text) as $text
     | select($text | length > 0)
     | (if $max > 0 and ($text | length) > $max
