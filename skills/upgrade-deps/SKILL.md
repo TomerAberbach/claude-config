@@ -64,22 +64,24 @@ for every manager the project uses.
    group at a time when dependencies must move together (a framework and its
    plugins, a test runner and its coverage provider, a linter and its configs).
    For each:
-   1. Check "Reasons to hold back". Record and skip a dependency that hits one
-      without attempting the upgrade
+   1. Pick the target: the newest version above the current one that hits none
+      of "Reasons to hold back". Record the reason that blocks latest. If no
+      version qualifies, skip the dependency without attempting the upgrade
    2. Read the release notes or migration guide for every major between the
-      current and latest version. Repository gives the source repository, and
+      current and target version. Repository gives the source repository, and
       its releases or CHANGELOG page lists the breaking changes
-   3. Set the version to latest, keeping the dependency in the same group (dev,
-      runtime, or peer) and the same workspace package, then apply the code
-      migrations the release notes require. If the manager rewrites the range
-      style, restore the project's own style (caret, tilde, or exact)
+   3. Set the version to the target, keeping the dependency in the same group
+      (dev, runtime, or peer) and the same workspace package, then apply the
+      code migrations the release notes require. If the manager rewrites the
+      range style, restore the project's own style (caret, tilde, or exact)
    4. Verify. If verification fails and the fix is unclear after one attempt,
       set the version back to the previous one and undo the code migration by
       editing, because `jj restore <file>` would also discard migrations from
       earlier upgrades in the same file. Record the failing check and the
       version reached
-   5. Retry with the highest major below the one that failed. Repeat until a
-      major passes or none remains above the current one
+   5. Retry with the highest major below the one that failed, at its newest
+      version that hits no reason to hold back. Repeat until a major passes or
+      none remains above the current one
 5. Fix vulnerabilities. Re-run audit and apply to each finding the first rule in
    "Security fixes" that fits. Then test each override that predates this run:
    delete it, reinstall, re-run audit, and put it back only if its finding
