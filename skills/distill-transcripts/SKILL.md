@@ -80,14 +80,14 @@ body describes what it does.
 
 A cluster is a candidate when all of these hold:
 
-- It holds three or more prompts spanning two or more sessions. One elaborate
-  request is not a pattern; three plain ones are. Prompts repeated inside a
-  single session count as one, because they are one task restated
+- It holds prompts from three or more sessions. One elaborate request is not a
+  pattern; three plain ones are. Prompts repeated inside a single session count
+  as one, because they are one task restated
 - The user wanted the same outcome each time, whatever the phrasing
 - The next occurrence is likely. A migration that finished last month will not
   come up again
 
-A cluster that meets the last two but holds two prompts, one per session, is
+A cluster that meets the last two but holds prompts from only two sessions is
 borderline. Report it in a separate list of weaker candidates. Never drop it
 silently.
 
@@ -161,8 +161,8 @@ To read a cluster once counting has selected it, pass `signature` and the
 signature as a third argument, such as `'Bash:uv run pytest'`. Pipe it through
 `head -40`.
 
-Thresholds match the prompt side: three or more occurrences spanning two or more
-sessions, with two occurrences borderline.
+Thresholds match the prompt side: three or more sessions, with two sessions
+borderline.
 
 Subagent invocations are the exception to counting. A project produces tens of
 them, not thousands, and each prompt states a task in full, so column 9 keeps
