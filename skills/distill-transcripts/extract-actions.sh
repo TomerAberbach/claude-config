@@ -149,6 +149,8 @@ if [ "$all" = true ]; then
   fi
 else
   dir="${dir:-$(pwd)}"
+  # Transcript directories are named for the physical path
+  if [ -d "$dir" ]; then dir=$(cd -- "$dir" && pwd -P); fi
   projects="$root/$(printf '%s' "$dir" | sed 's/[^a-zA-Z0-9]/-/g')"
   if [ ! -d "$projects" ]; then
     echo "no transcript directory for $dir at $projects" >&2

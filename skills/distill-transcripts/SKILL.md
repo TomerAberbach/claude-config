@@ -25,16 +25,16 @@ the artifact (a proposal list).
 
 # Workflow
 
-1. Run `extract-prompts.sh` (in this skill's directory) with the absolute path
-   of the project directory as its argument, or `--all` for every project,
-   writing its output to a file in the scratchpad directory. It prints one
-   tab-separated `project`, `session id`, `timestamp`, `prompt` line per prompt,
-   so `wc -l` gives the prompt count and `cut -f2 | sort -u` the session count.
-   A skill invocation prints as `/<name> <arguments>` and an image as `[image]`.
-   Pass `--max-chars 900` when the prompts are too long to read whole: it keeps
-   the start and end of each prompt and marks how much it cut between them. Say
-   in the report that you truncated. When the project has no transcripts it
-   exits with an error or prints nothing. Report that and stop
+1. Run `extract-prompts.sh` (in this skill's directory) with the project
+   directory as its argument, or `--all` for every project, writing its output
+   to a file in the scratchpad directory. It prints one tab-separated `project`,
+   `session id`, `timestamp`, `prompt` line per prompt, so `wc -l` gives the
+   prompt count and `cut -f2 | sort -u` the session count. A skill invocation
+   prints as `/<name> <arguments>` and an image as `[image]`. Pass
+   `--max-chars 900` when the prompts are too long to read whole: it keeps the
+   start and end of each prompt and marks how much it cut between them. Say in
+   the report that you truncated. When the project has no transcripts it exits
+   with an error or prints nothing. Report that and stop
 2. Run `extract-actions.sh` (in this skill's directory) with the same argument,
    writing its output to a second file in the scratchpad directory. It prints
    one line per tool call, from the main thread and from the subagents a session
