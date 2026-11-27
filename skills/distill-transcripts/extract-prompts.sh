@@ -55,7 +55,7 @@ extract() {
             elif .type == "image" then "[image]"
             else empty end)
       | join(" ") | collapse;
-    fromjson? | objects
+    (try fromjson catch ("skipped a malformed transcript line\n" | stderr | empty)) | objects
     | select(.isSidechain != true and .isMeta != true and .isCompactSummary != true)
     | (if .type == "user" then .message.content
        # A prompt typed mid-turn is recorded only as an attachment

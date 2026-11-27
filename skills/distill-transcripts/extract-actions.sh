@@ -71,7 +71,7 @@ extract() {
         | if . == $root then "." elif startswith($root + "/") then .[($root | length) + 1:] else . end
       end;
 
-    fromjson? | objects
+    (try fromjson catch ("skipped a malformed transcript line\n" | stderr | empty)) | objects
     | if .type == "assistant" then
       (.cwd // null) as $cwd
       | .sessionId as $sid
