@@ -42,7 +42,9 @@ the user which run to diagnose and stop.
 
 1. Resolve the target to a run ID. From a run URL, take the trailing number.
    From a PR number, use `gh pr checks <n>`. From a repo name alone, use
-   `gh run list --status failure --limit 5`
+   `gh run list -R <owner/repo> --status failure --limit 5`. When the target is
+   outside the current repo, pass `-R <owner/repo>` to every later `gh run` and
+   `gh pr` command, and replace `{owner}/{repo}` in `gh api` paths
 2. Get the run's shape with `gh run view <id>`: the conclusion (failure,
    cancelled, timed out), which jobs failed, and whether one matrix leg failed
    or all of them
