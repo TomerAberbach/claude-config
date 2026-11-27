@@ -37,7 +37,7 @@ Pick one from the arguments:
 # Workflow
 
 1. Identify the repo and the mode. For an issue number or URL, read it first:
-   `gh issue view <n> --comments`
+   `gh issue view <n> --repo <owner/repo> --json title,body,state,labels,comments`
 2. Run `show-repo-issues.sh` (in this skill's directory) with the repo and the
    keywords of the symptom: `show-repo-issues.sh <owner/repo> <keyword>...`. It
    prints the contributing, security, and support guidelines, the issue
@@ -76,10 +76,11 @@ Pick one from the arguments:
    landed. GitHub silently discards labels from an author without triage access
    to the repo, so the script warns when a requested label is missing. Tell the
    user, and don't retry: a maintainer must add the label
-10. When asked to update an issue, use `gh issue edit <n> --body-file <path>`
-    with the heading stripped from the draft, and
-    `gh issue edit <n> --title <title>` to retitle. Verify with
-    `gh issue view <n>`
+10. When asked to update an issue, use
+    `gh issue edit <n> --repo <owner/repo> --body-file <path>` with the heading
+    stripped from the draft, and
+    `gh issue edit <n> --repo <owner/repo> --title <title>` to retitle. Verify
+    with `gh issue view <n> --repo <owner/repo>`
 
 # What a report must contain
 
