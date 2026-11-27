@@ -132,6 +132,8 @@ normalize() {
 
     $1 == "E" { failed[$2] = 1; next }
     $1 == "U" {
+      if ($2 in seen) next
+      seen[$2] = 1
       count++
       id[count] = $2; proj[count] = $3; sess[count] = $4; ts[count] = $5
       tool[count] = $6
