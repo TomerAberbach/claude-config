@@ -55,8 +55,20 @@ extract() {
     --argjson agentmax "$agent_chars" '
     def collapse: gsub("\\s+"; " ") | sub("^\\s+"; "") | sub("\\s+$"; "");
     def clip($n): if $n > 0 and (length > $n) then .[0:$n] + "…" else . end;
+    # Falls back to the working directory when no ancestor is the project
+    def project_root:
+      . as $cwd
+      | first(
+          ($cwd | split("/")) as $parts
+          | range($parts | length; 0; -1)
+          | $parts[:.] | join("/")
+          | select(gsub("[^a-zA-Z0-9]"; "-") == $proj)
+        ) // $cwd;
     def relpath($cwd):
-      if $cwd != null and startswith($cwd + "/") then .[($cwd | length) + 1:] else . end;
+      if $cwd == null then .
+      else ($cwd | project_root) as $root
+        | if startswith($root + "/") then .[($root | length) + 1:] else . end
+      end;
 
     fromjson? | objects
     | if .type == "assistant" then
