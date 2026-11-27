@@ -68,7 +68,7 @@ file directly:
 
 1. Edit the file to contain only the changes for the first commit (remove hunks
    that belong later)
-2. Run `jj new` to start the next commit
+2. Run `jj new -A @` to start the next commit between `@` and its descendants
 3. Re-edit the file to restore the hunks removed in step 1
 4. Verify with `jj log -r '@-::@'` and `jj diff -r @-`
 
