@@ -15,11 +15,11 @@ its latest version and why.
 # Project state
 
 ```!
-ls -d package.json pnpm-lock.yaml pnpm-workspace.yaml package-lock.json yarn.lock Cargo.toml pyproject.toml uv.lock go.mod .github/workflows 2>/dev/null | head -20
+ls -d package.json pnpm-lock.yaml pnpm-workspace.yaml package-lock.json yarn.lock Cargo.toml pyproject.toml uv.lock go.mod .github/workflows 2>/dev/null | head -20 || true
 ```
 
 ```!
-jj st 2>&1 | head -20
+jj st 2>&1 | head -20 || true
 ```
 
 Arguments: $ARGUMENTS

@@ -13,7 +13,7 @@ Explain the divergence before changing anything.
 # Recent runs
 
 ```!
-gh run list --limit 10 2>&1 | head -20
+timeout 20 gh run list --limit 10 2>&1 | head -20 || true
 ```
 
 Arguments: $ARGUMENTS

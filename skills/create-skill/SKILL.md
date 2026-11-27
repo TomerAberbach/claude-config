@@ -78,9 +78,15 @@ Other fields:
 - Open with what the skill does, restated from the description as an imperative
   instruction without any trigger
 - Inject dynamic context with `!`-fenced code blocks, which execute at
-  invocation time (e.g. `jj show --git` in `jj-split`). Use them for context the
-  skill always needs. If the workflow might stop before using the context,
+  invocation time (e.g. `show-commit.sh` in `jj-split`). Use them for context
+  the skill always needs. If the workflow might stop before using the context,
   gather it in a workflow step instead
+- Make every `!`-fenced command exit 0, such as with `|| true`, because a
+  nonzero exit stops the skill from loading. It must exit 0 outside a repository
+  and with its tools missing. Merge stderr with `2>&1` unless its errors are
+  expected. Cap output that can grow with `head -c` or `tail -c`, because Claude
+  Code cuts output over 30,000 characters to a 2 KB preview. Put `timeout 20`
+  before a command that uses the network or walks a directory tree
 - In a task or command-only skill, interpolate the arguments in the body, either
   `$ARGUMENTS` for free-form input or the named `$<name>` placeholders, so input
   passed to the slash command isn't dropped. Place it after the dynamic context
@@ -114,11 +120,11 @@ Other fields:
 
 A skill that transforms code or prose usually works on either an explicit target
 or the current commit's changes. Standardize this with a `# Target` section that
-interpolates `jj show --git`, then an `Arguments: $ARGUMENTS` line, then the
-precedence: operate on the target named in the arguments if given. Otherwise
-operate on the changes in the current commit shown above. If there are no
-arguments and the commit has no changes, ask the user what to target and stop.
-See `../stratify/SKILL.md`.
+interpolates `~/.claude/scripts/show-commit.sh 2>&1 || true`, then an
+`Arguments: $ARGUMENTS` line, then the precedence: operate on the target named
+in the arguments if given. Otherwise operate on the changes in the current
+commit shown above. If there are no arguments and the commit has no changes, ask
+the user what to target and stop. See `../stratify/SKILL.md`.
 
 # Polish
 

@@ -18,13 +18,13 @@ Write a description for the current `jj` commit.
 # Recent descriptions
 
 ```!
-jj log -r 'ancestors(@-, 10)' --no-graph -T 'description'
+jj log -r 'ancestors(@-, 10)' --no-graph -T 'description' 2>&1 | head -c 10000 || true
 ```
 
 # Recent descriptions for the changed files
 
 ```!
-jj log -r "latest(::@- & files($( (jj diff -r @ --name-only | sed 's/.*/\"&\"/'; echo 'none()') | paste -sd'|' -)), 10)" --no-graph -T 'description.first_line() ++ "\n"'
+jj log -r "latest(::@- & files($( (jj diff -r @ --name-only | sed 's/.*/\"&\"/'; echo 'none()') | paste -sd'|' -)), 10)" --no-graph -T 'description.first_line() ++ "\n"' 2>&1 | head -c 10000 || true
 ```
 
 Arguments: $ARGUMENTS

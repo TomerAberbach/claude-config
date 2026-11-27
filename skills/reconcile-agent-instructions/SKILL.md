@@ -12,7 +12,7 @@ subagents, and commands) to match the code and conventions they describe.
 # Agent instruction files
 
 ```!
-find . \( -name node_modules -o -name .git -o -name .jj -o -path '*/.claude/worktrees' \) -prune -o \( -name CLAUDE.md -o -name AGENTS.md -o -path '*/.claude/skills/*/SKILL.md' -o -path '*/.claude/rules/*.md' -o -path '*/.claude/agents/*.md' -o -path '*/.claude/commands/*.md' \) -exec wc -l {} +
+{ timeout 20 find . \( -name node_modules -o -name .git -o -name .jj -o -path '*/.claude/worktrees' \) -prune -o \( -name CLAUDE.md -o -name AGENTS.md -o -path '*/.claude/skills/*/SKILL.md' -o -path '*/.claude/rules/*.md' -o -path '*/.claude/agents/*.md' -o -path '*/.claude/commands/*.md' \) -exec wc -l {} + 2>&1 || echo '[The search failed or timed out, so the list may be incomplete]'; } | head -c 20000
 ```
 
 Arguments: $ARGUMENTS

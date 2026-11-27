@@ -11,7 +11,7 @@ Resolve conflicts in the current `jj` commit.
 # Current status
 
 ```!
-jj st
+jj st 2>&1 | tail -c 20000 || true
 ```
 
 $ARGUMENTS
