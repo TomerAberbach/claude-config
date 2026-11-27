@@ -46,8 +46,9 @@ root="$HOME/.claude/projects"
 # Emits records of these kinds, joined downstream by tool-call id:
 #   U <id> <project> <session> <timestamp> <tool> <signature> <skill> <agent> <detail>
 #   E <id>
-# A Bash signature is left empty here and filled in by the awk stage. The find
-# recurses because a subagent's transcript is at <session>/subagents/*.jsonl.
+# A Bash signature is the start of the command here, its newlines replaced by ";",
+# and the awk stage reduces it. The find recurses because a subagent's transcript
+# is at <session>/subagents/*.jsonl.
 extract() {
   find "$1" -name '*.jsonl' -exec awk 1 {} + | jq -rR \
     --arg proj "$(basename -- "$1")" \
@@ -82,7 +83,10 @@ extract() {
       | . as $call
       # A subagent prompt states a task in full, so it is kept long enough to
       # read rather than clipped to the width the counting tables need.
-      | (if .name == "Bash" then ["", (.input.command // "" | collapse | clip($max))]
+      | (if .name == "Bash"
+           # Matching a long heredoc in awk is slow, so cap the signature source
+           then [(.input.command // "" | .[0:2000] | gsub("(^|\n)[ \t]*#[^\n]*"; "") | split("\\\n") | join(" ") | split("\n") | join(" ; ") | collapse),
+                 (.input.command // "" | collapse | clip($max))]
          elif .name == "Read" or .name == "Edit" or .name == "Write" or .name == "NotebookEdit"
            then [(.input.file_path // "?" | relpath($cwd)), ""]
          elif .name == "Skill" then [(.input.skill // "?"), (.input.args // "" | collapse | clip($max))]
@@ -107,29 +111,50 @@ extract() {
 # Tool-call records are buffered because a result follows its call in the stream.
 normalize() {
   awk -F'\t' -v OFS='\t' '
-    function bash_signature(cmd,   words, n, i, w, limit, out) {
-      sub(/^[ (]+/, "", cmd)
-      # A separator of "&&", ";", or a newline the extract collapsed to a space.
-      while ((match(cmd, /^cd [^ ;&]+ *(&&|;) +/) || match(cmd, /^cd [^ ;&]+ +/)) &&
-             RLENGTH < length(cmd))
+    function bash_signature(cmd,   words, n, i, w, limit, out, ended, skip) {
+      while ((match(cmd, /^[ (;]+/) ||
+              match(cmd, "^cd +(-- +)?" CD_PATH REDIRECTS " *(&&|;|[|][|] *(exit|return)[^;&]*(&&|;))") ||
+              match(cmd, /^set +[-+][^;&]*(&&|;)/) ||
+              match(cmd, "^" ASSIGNMENT "( +|;|&&|$)") ||
+              match(cmd, /^&& */) ||
+              match(cmd, /^timeout +((-[ks] +[^ ]+|-[^ ]+) +)*[^ ]+ +/)) && RLENGTH < length(cmd) ||
+             match(cmd, /^(env|command|nohup) +[A-Za-z_.\/~"]/) && RLENGTH-- > 0 ||
+             match(cmd, /^export +[A-Za-z_][A-Za-z0-9_]*[+]?=/) && (RLENGTH = 7))
         cmd = substr(cmd, RLENGTH + 1)
-      while (match(cmd, /^(env|command|nohup) +/) ||
-             match(cmd, /^[A-Za-z_][A-Za-z0-9_]*=[^ ]* +/) ||
-             match(cmd, /^timeout [^ ]+ +/)) cmd = substr(cmd, RLENGTH + 1)
       n = split(cmd, words, " ")
       if (n == 0) return "?"
       limit = 1
       if (words[1] ~ /^(jj|git|gh|pnpm|npm|npx|yarn|bun|deno|cargo|uv|pip|pip3|go|make|brew|nix|docker|kubectl|systemctl|dotnet)$/) limit = 2
-      if (n >= 2 && words[2] ~ /^(run|exec|x)$/) limit = 3
+      if (limit == 2) {
+        # Options before the subcommand, such as jj -R <path> or git -C <path>
+        while (n >= 2 && words[2] ~ /^-/) {
+          skip = words[2] ~ /^(-C|-c|-R|-F|--config|--repository|--repo|--filter|--dir)$/ ? 2 : 1
+          for (i = 2; i + skip <= n; i++) words[i] = words[i + skip]
+          n -= skip
+        }
+      }
+      if (limit == 2 && n >= 2 && words[2] ~ /^(run|exec|x)$/) limit = 3
       out = ""
       for (i = 1; i <= limit && i <= n; i++) {
         w = words[i]
-        if (i > 1 && (w ~ /^-/ || w ~ /[|&;<>$]/)) break
+        ended = sub(/^[0-9]+[<>].*$|[;&|<>)].*$/, "", w)
+        if (i > 1 && (w == "" || w ~ /^-/ || w ~ /\$/)) break
         out = (out == "" ? w : out " " w)
+        if (ended) break
       }
       return out
     }
 
+    BEGIN {
+      # @tsv doubles each backslash
+      DOUBLE_QUOTED = "\"([^\"\\\\]|\\\\\\\\.)*\""
+      SINGLE_QUOTED = "\047[^\047]*\047"
+      SUBSTITUTION = "[$][(]([^()]|[(][^()]*[)])*[)]"
+      REDIRECTS = "( *[0-9&]?>+ *[^ ;&|]+)*"
+      CD_PATH = "(" DOUBLE_QUOTED "|" SINGLE_QUOTED "|" SUBSTITUTION "|[^ ;&|]+)"
+      ASSIGNMENT = "[A-Za-z_][A-Za-z0-9_]*[+]?=(" DOUBLE_QUOTED "|" SINGLE_QUOTED "|" SUBSTITUTION \
+        "|[(]([^()]|" SUBSTITUTION ")*[)]|`[^`]*`|[$][{][^}]*[}]|[$][A-Za-z_0-9?#@*!]|[^ ;&\"\047$`()])*"
+    }
     $1 == "E" { failed[$2] = 1; next }
     $1 == "U" {
       if ($2 in seen) next
@@ -137,7 +162,7 @@ normalize() {
       count++
       id[count] = $2; proj[count] = $3; sess[count] = $4; ts[count] = $5
       tool[count] = $6
-      sig[count] = ($6 == "Bash") ? bash_signature($10) : $7
+      sig[count] = ($6 == "Bash") ? bash_signature($7) : $7
       skill[count] = $8; agent[count] = $9; detail[count] = $10
       next
     }
