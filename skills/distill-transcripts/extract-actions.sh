@@ -113,28 +113,13 @@ extract() {
 # Tool-call records are buffered because a result follows its call in the stream.
 normalize() {
   awk -F'\t' -v OFS='\t' '
-    function bash_signature(cmd,   words, n, i, w, limit, out, ended, skip) {
-      while ((match(cmd, /^[ (;]+/) ||
-              match(cmd, "^cd +(-- +)?" CD_PATH REDIRECTS " *(&&|;|[|][|] *(exit|return)[^;&]*(&&|;))") ||
-              match(cmd, /^set +[-+][^;&]*(&&|;)/) ||
-              match(cmd, "^" ASSIGNMENT "( +|;|&&|$)") ||
-              match(cmd, /^&& */) ||
-              match(cmd, /^timeout +((-[ks] +[^ ]+|-[^ ]+) +)*[^ ]+ +/)) && RLENGTH < length(cmd) ||
-             match(cmd, /^(env|command|nohup) +[A-Za-z_.\/~"]/) && RLENGTH-- > 0 ||
-             match(cmd, /^export +[A-Za-z_][A-Za-z0-9_]*[+]?=/) && (RLENGTH = 7))
-        cmd = substr(cmd, RLENGTH + 1)
+    function bash_signature(cmd,   words, n, i, w, limit, out, ended) {
+      cmd = strip_setup(cmd)
       n = split(cmd, words, " ")
       if (n == 0) return "?"
       limit = 1
       if (words[1] ~ /^(jj|git|gh|pnpm|npm|npx|yarn|bun|deno|cargo|uv|pip|pip3|go|make|brew|nix|docker|kubectl|systemctl|dotnet)$/) limit = 2
-      if (limit == 2) {
-        # Options before the subcommand, such as jj -R <path> or git -C <path>
-        while (n >= 2 && words[2] ~ /^-/) {
-          skip = words[2] ~ /^(-C|-c|-R|-F|--config|--repository|--repo|--filter|--dir)$/ ? 2 : 1
-          for (i = 2; i + skip <= n; i++) words[i] = words[i + skip]
-          n -= skip
-        }
-      }
+      if (limit == 2) n = drop_options(words, n)
       if (limit == 2 && n >= 2 && words[2] ~ /^(run|exec|x)$/) limit = 3
       out = ""
       for (i = 1; i <= limit && i <= n; i++) {
@@ -145,6 +130,30 @@ normalize() {
         if (ended) break
       }
       return out
+    }
+
+    # Removes what precedes the command word: cd, assignments, set, and wrappers
+    function strip_setup(cmd) {
+      while ((match(cmd, /^[ (;]+/) ||
+              match(cmd, "^cd +(-- +)?" CD_PATH REDIRECTS " *(&&|;|[|][|] *(exit|return)[^;&]*(&&|;))") ||
+              match(cmd, /^set +[-+][^;&]*(&&|;)/) ||
+              match(cmd, "^" ASSIGNMENT "( +|;|&&|$)") ||
+              match(cmd, /^&& */) ||
+              match(cmd, /^timeout +((-[ks] +[^ ]+|-[^ ]+) +)*[^ ]+ +/)) && RLENGTH < length(cmd) ||
+             match(cmd, /^(env|command|nohup) +[A-Za-z_.\/~"]/) && RLENGTH-- > 0 ||
+             match(cmd, /^export +[A-Za-z_][A-Za-z0-9_]*[+]?=/) && (RLENGTH = 7))
+        cmd = substr(cmd, RLENGTH + 1)
+      return cmd
+    }
+
+    # Drops the options before a subcommand, as in jj -R <path> log
+    function drop_options(words, n,   i, skip) {
+      while (n >= 2 && words[2] ~ /^-/) {
+        skip = words[2] ~ /^(-C|-c|-R|-F|--config|--repository|--repo|--filter|--dir)$/ ? 2 : 1
+        for (i = 2; i + skip <= n; i++) words[i] = words[i + skip]
+        n -= skip
+      }
+      return n
     }
 
     BEGIN {
