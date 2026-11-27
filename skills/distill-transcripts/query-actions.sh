@@ -3,10 +3,10 @@
 # Usage: query-actions.sh <query> <extract file> [signature]
 #   sessions        sessions spanned per signature
 #   failures        failed calls per signature
-#   first-reads     files read among the first five Reads of each session,
-#                   counted per session
+#   first-reads     files read among the first five Reads of each session's
+#                   main thread, counted per session
 #   sequences       runs of three signatures, consecutive repeats collapsed,
-#                   counted once per session
+#                   counted once per session, never spanning two threads
 #   skill-failures  failed calls per signature and running skill
 #   signature SIG   session, error, skill, and detail of each call to SIG
 #   agents          session, signature, and prompt of each subagent call
@@ -17,6 +17,7 @@ set -eu
 query="${1:?usage: query-actions.sh <query> <extract file> [signature]}"
 file="${2:?usage: query-actions.sh <query> <extract file> [signature]}"
 
+by_time() { sort -s -t "$(printf '\t')" -k3,3 "$file"; }
 top() { sort | uniq -c | sort -rn | head -30; }
 
 case "$query" in
@@ -25,14 +26,15 @@ case "$query" in
   failures)
     awk -F'\t' '$6 == "err"' "$file" | cut -f5 | top ;;
   first-reads)
-    awk -F'\t' '$4 == "Read" { if (++n[$2] <= 5) print $5 "\t" $2 }' "$file" |
+    by_time |
+      awk -F'\t' '$4 == "Read" && $8 == "" { if (++n[$2] <= 5) print $5 "\t" $2 }' |
       sort -u | cut -f1 | top ;;
   sequences)
-    awk -F'\t' '{ if ($2 != s) { s = $2; a = ""; b = ""; p = "" }
-                  if ($5 == p) next
-                  p = $5
-                  if (a != "" && b != "") print a " > " b " > " $5 "\t" $2
-                  a = b; b = $5 }' "$file" |
+    by_time |
+      awk -F'\t' '{ t = $2 FS $8
+                    if ($5 == b[t]) next
+                    if (a[t] != "") print a[t] " > " b[t] " > " $5 "\t" $2
+                    a[t] = b[t]; b[t] = $5 }' |
       sort -u | cut -f1 | top ;;
   skill-failures)
     awk -F'\t' '$6 == "err" && $7 != ""' "$file" | cut -f5,7 | top ;;

@@ -148,9 +148,9 @@ threshold.
   the threshold counts sessions
 - `failures`: failures per signature. A command that errors in session after
   session indicates a broken default, a missing dependency, or a missing wrapper
-- `first-reads`: files opened at the start of a session. A file read first in
-  many sessions is context to add to `CLAUDE.md` or to a document `CLAUDE.md`
-  links
+- `first-reads`: files opened at the start of a session's main thread. A file
+  read first in many sessions is context to add to `CLAUDE.md` or to a document
+  `CLAUDE.md` links
 - `sequences`: three signatures in a row, with consecutive repeats collapsed,
   counted once per session. A sequence that recurs across sessions is a
   procedure worth writing down
