@@ -68,7 +68,7 @@ extract() {
     def relpath($cwd):
       if $cwd == null then .
       else ($cwd | project_root) as $root
-        | if startswith($root + "/") then .[($root | length) + 1:] else . end
+        | if . == $root then "." elif startswith($root + "/") then .[($root | length) + 1:] else . end
       end;
 
     fromjson? | objects
@@ -88,12 +88,12 @@ extract() {
            then [(.input.command // "" | .[0:2000] | gsub("(^|\n)[ \t]*#[^\n]*"; "") | split("\\\n") | join(" ") | split("\n") | join(" ; ") | collapse),
                  (.input.command // "" | collapse | clip($max))]
          elif .name == "Read" or .name == "Edit" or .name == "Write" or .name == "NotebookEdit"
-           then [(.input.file_path // "?" | relpath($cwd)), ""]
+           then [(.input.file_path // .input.notebook_path // "?" | relpath($cwd)), ""]
          elif .name == "Skill" then [(.input.skill // "?"), (.input.args // "" | collapse | clip($max))]
          elif .name == "Agent" then [(.input.subagent_type // "general-purpose"),
                                      (.input.prompt // "" | collapse | clip($agentmax))]
          elif .name == "Grep" or .name == "Glob"
-           then [(.input.path // "." | relpath($cwd)), (.input.pattern // "" | collapse | clip($max))]
+           then [(.input.path // "." | if startswith("/") or $cwd == null then . else "\($cwd)/\(.)" | sub("/\\.$"; "") end | relpath($cwd)), (.input.pattern // "" | collapse | clip($max))]
          else ["", ""]
          end) as [$sig, $detail]
       | ["U", $call.id, $proj, $sid, $ts, $call.name, $sig, $skill, $agent, $detail]
