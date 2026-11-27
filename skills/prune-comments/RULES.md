@@ -238,8 +238,8 @@ body is its contents, and its callers are its importers.
 
 - Judge a comment on its own. A copy of it in another file is not a reason to
   keep it, or to place it the same way
-  - Bad: keeping `# The daemon must be running` above `ensure_daemon` because
-    every sibling script has the same line
+  - Bad: keeping `# Parse the arguments` above `parse_args "$@"` because every
+    sibling script has the same line
   - Good: cutting it, and reporting the copies
   - Bad: leaving a doc's detail on the function because a sibling module
     documents its own that way
