@@ -7,7 +7,8 @@
 # interruption markers, and compaction summaries.
 # Usage: extract-prompts.sh [--all] [--max-chars N] [project directory, default: cwd]
 #   --all          read every project under ~/.claude/projects
-#   --max-chars N  truncate each prompt to N characters, marking how many were cut
+#   --max-chars N  keep N characters of each prompt, split between its start and end,
+#                  marking how many were cut
 
 set -eu
 
@@ -63,7 +64,8 @@ extract() {
        | prompt_text) as $text
     | select($text | length > 0)
     | (if $max > 0 and ($text | length) > $max
-       then $text[0:$max] + " …[+\(($text | length) - $max) chars]"
+       then ($max / 2 | floor) as $half
+         | $text[0:$max - $half] + " …[+\(($text | length) - $max) chars]… " + $text[($text | length) - $half:]
        else $text
        end) as $prompt
     | [$proj, .sessionId, .timestamp, $prompt]
