@@ -1,8 +1,8 @@
 # Package manager operations
 
 `SKILL.md` names each operation. This file gives the command or config for it
-per package manager. An operation marked "none" has no equivalent, so skip the
-step that uses it for that manager.
+per package manager. An operation marked "none" has no equivalent, so skip it,
+and continue with the rest of the step that uses it.
 
 ## Detection
 
@@ -131,8 +131,8 @@ Operations:
   a SHA pin, use the tag from its comment
 - Update within ranges: none. A major tag already tracks its major
 - Set a version: rewrite every `uses:` line for that action, in every workflow
-  file, to the new ref. For a SHA pin, resolve the tag with
-  `gh api repos/<owner>/<repo>/commits/<tag> --jq .sha`
+  and local composite action, to the new ref. For a SHA pin, resolve the tag
+  with `gh api repos/<owner>/<repo>/commits/<tag> --jq .sha`
 - Explain: `grep -rn '<owner>/<repo>' .github` lists the workflows that use it
 - Repository: `github.com/<owner>/<repo>`
 - Override: none

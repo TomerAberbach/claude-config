@@ -33,8 +33,8 @@ The workflow refers to package manager operations by name. The files above
 identify the package managers, and `package-managers.md` maps each operation to
 each manager's command or config, along with its workspace flags, range syntax,
 and override syntax. GitHub Actions pins in `.github/workflows` count as one
-more manager. Read the file before step 1, and run steps 2 to 5 for every
-manager the project uses.
+more manager. Read `package-managers.md` before step 1, and run each operation
+for every manager the project uses.
 
 - Frozen install: install exactly what the lockfile records
 - List outdated: each dependency's current, wanted, and latest versions
@@ -54,7 +54,8 @@ manager the project uses.
    project's checks (typecheck, lint, tests, and build, from its manifest
    scripts or CI config). Record which already fail and leave them failing
 2. Gather the upgrade list with list outdated and the vulnerability list with
-   audit. If both are empty, tell the user everything is current and stop
+   audit. If both are empty for every manager, tell the user everything is
+   current and stop
 3. Update within ranges, in one batch. Verify (see "Verifying"). If the batch
    fails, bisect it: revert the manifest and lockfile with `jj restore` and
    reinstall, then update half of the names at a time until you find the
@@ -140,18 +141,19 @@ what would unblock it.
 
 For each audit finding, apply the first rule that fits:
 
-1. The vulnerable package is a direct dependency: upgrade it as in step 4. If a
-   reason to hold back blocks the fixed version, record the finding under
-   "Vulnerabilities" with that reason so the user can decide
+1. The vulnerable package is a direct dependency with a fixed version: upgrade
+   it as in step 4. If a reason to hold back blocks the fixed version, record
+   the finding under "Vulnerabilities" with that reason so the user can decide
 2. The vulnerable package is transitive and the direct dependency that pulls it
    in has a newer version without it: explain shows that direct dependency.
    Upgrade it as in step 4
-3. The vulnerable package is transitive and no direct dependency upgrade removes
-   it: add an override that pins the fixed version, scoped to the vulnerable
-   range where the manager supports scoping, so unrelated copies stay untouched.
-   Verify, because an override changes the version a direct dependency runs
-   with. If verification fails, remove the override, reinstall, and record the
-   finding as unfixable with the failure
+3. The vulnerable package is transitive with a fixed version, and no direct
+   dependency upgrade removes the vulnerability: add an override that pins the
+   fixed version, scoped to the vulnerable range where the manager supports
+   scoping, so unrelated copies stay untouched. Verify, because an override
+   changes the version a direct dependency runs with. If verification fails,
+   remove the override, reinstall, and record the finding as unfixable with the
+   failure
 4. No fixed version exists: record the finding as unfixable, with the chain from
    explain
 

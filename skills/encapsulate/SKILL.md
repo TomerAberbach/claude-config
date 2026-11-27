@@ -105,7 +105,7 @@ principles when none fits cleanly.
   intermediate state to exercise a public entry point. Awkward tests signal a
   leak
 - Chained access through a returned value
-  (`order.getCustomer().getAddress() .getZip()`), or a caller that loops over an
+  (`order.getCustomer().getAddress().getZip()`), or a caller that loops over an
   internal collection to compute something the owner could return directly
 - Types from an inner layer in a public signature: database rows, ORM entities,
   HTTP payloads, protocol buffers, framework request objects. The layer that

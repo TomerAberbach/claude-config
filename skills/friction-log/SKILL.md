@@ -67,11 +67,11 @@ and permissions keep working. The workflow below uses it. Do not substitute the
    create it even when nothing went wrong, so a missing file means the run died
    before writing one: report the error from `<scratch>/result.json` and stop.
    If the run left the task unfinished, use the partial log and say so
-7. Sort every entry into the three categories in "Verifying the log" and drop
-   the ones with no evidence
+7. Drop the entries with no evidence and sort the rest into the categories in
+   "Verifying the log"
 8. Read the `CLAUDE.md` files safe mode hid (the project's and the user's global
-   `~/.claude/CLAUDE.md`) and pull every entry they would have answered out of
-   the project friction group into its own. An agent that reads them never hits
+   `~/.claude/CLAUDE.md`) and move every entry they would have answered out of
+   its category and into a group of its own. An agent that reads them never hits
    those gaps; a human arriving at the project still does
 9. Report as in "Reporting"
 10. Offer to remove the workspace once the user has the report, not before: the
@@ -127,8 +127,7 @@ it expected, what it got, what recovery cost, and the proposed fix, with one
 line of evidence.
 
 Then, in order: the entries the hidden `CLAUDE.md` files would have answered,
-the runner-caused entries, and the method artifacts, one line each. Close with
-the parts of the task the runner never reached, which the run shows nothing
-about.
+the runner friction, and the method artifacts, one line each. Close with the
+parts of the task the runner never reached, which the run shows nothing about.
 
 Offer to make the fixes as a follow-up. Make none of them now.

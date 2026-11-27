@@ -42,10 +42,11 @@ These aren't exhaustive. Reason from first principles when none fits cleanly.
    provisional shape: the dimensions along which items differ, the candidate
    categories, the fields that seem to matter. This orients the full pass, but
    doesn't replace it
-4. Check every enumerated item against that shape. Record extractions in a
-   working file under the scratchpad directory, each tagged with its source, so
-   the artifact's claims stay traceable. Revise the shape when an item doesn't
-   fit, then re-check the earlier items against the revision
+4. Check every enumerated item, or every item the sampling rule selects, against
+   that shape. Record extractions in a working file under the scratchpad
+   directory, each tagged with its source, so the artifact's claims stay
+   traceable. Revise the shape when an item doesn't fit, then re-check the
+   earlier items against the revision
 5. Reduce: cluster the extractions, keep what recurs or changes the answer, drop
    the rest. See "Deciding what to keep"
 6. Write the artifact at the smallest size that still answers the question, in
@@ -102,7 +103,7 @@ passes confirm it rather than test it. Return to the sources.
   hand-written sample
 - Ask what a reader would still get wrong knowing only the artifact
 - Cut the largest section and ask whether the question is still answered. If it
-  is, that section was padding
+  is, leave the section out. Otherwise restore it
 
 # Reporting
 

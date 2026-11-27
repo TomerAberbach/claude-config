@@ -111,7 +111,7 @@ none fits cleanly.
 - Pass only what the chunk needs and return only what the caller uses. Don't
   reach through shared mutable state to fake a clean boundary
 - Place the helper near its caller and below it, following the file's existing
-  layout. Keep extracted helpers colocated, not scattered across the file
+  layout
 - Match the surrounding code's conventions: naming, parameter style, and idiom
   of the file you're in, even where they differ from your own defaults
 - When the same extracted logic already exists elsewhere, call the existing code
@@ -120,8 +120,8 @@ none fits cleanly.
 # Fixing mistakes
 
 - A test fails or the typecheck breaks after an extraction: the move wasn't
-  pure. Recheck the captured variables and the return value. Revert that one
-  extraction and redo it if you can't spot the gap
+  pure. Recheck the captured variables and the return value. If you can't spot
+  the gap, revert that one extraction and redo it
 - An extraction made the code harder to follow: the indirection it added
   outweighs the detail it hid. Inline it back and leave the chunk where it was
 - You renamed something a caller outside the target depends on: search for other

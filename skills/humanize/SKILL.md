@@ -25,9 +25,10 @@ commit has no changes, ask the user what to revise and stop.
 
 1. Read the target's prose
 2. Apply the rules in `RULES.md` to the prose
-3. For a file, edit it in place. Otherwise, output the revised prose
+3. If the target is in a file, edit it in place
 4. If you made changes, go back to step 1
-5. Report:
+5. If the target isn't in a file, output the final revised prose
+6. Report:
    - The number of times step 2 changed the prose
    - Each passage a rule flagged that you kept anyway, and why
    - Each tic you cut that no rule covers

@@ -19,15 +19,10 @@ body is its contents, and its callers are its importers.
   - Bad: `# Retry three times` above the retry loop
   - Good: `# A fourth attempt would exceed the request deadline` above the retry
     loop
-  - Good, where the reason isn't recoverable: (nothing)
-
-- Cut a comment that restates the line below it
   - Bad: `// increment the counter` above `count++`
-  - Good: `count++`
+  - Good, where the reason isn't recoverable: `count++`
   - Bad: `# open the config file` above `f = open(path)`
-  - Good: `f = open(path)`
-  - Good, where the comment states what the line can't:
-    `// The API returns users in insertion order` above `users.sort(byName)`
+  - Good, where the reason isn't recoverable: `f = open(path)`
 
 - Delete a doc comment whose only content spaces the name into words. Where the
   other rules leave more, keep the summary as its first line

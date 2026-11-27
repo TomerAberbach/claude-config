@@ -52,11 +52,11 @@ Follow these principles when writing property-based tests:
   `concat(xs, [])` equals `xs`
 
 - Absorption/annihilation: certain inputs collapse the result regardless of the
-  other. Example: `and(false, x)` is always `false`
+  other input. Example: `and(false, x)` is always `false`
 
 - Idempotent: running twice is the same as running once, either in its effect on
-  non-local state or when passing its first output as its second input. Example:
-  for any array `data`, `sort(sort(data))` equals `sort(data)`
+  non-local state or when the second run's input is the first run's output.
+  Example: for any array `data`, `sort(sort(data))` equals `sort(data)`
 
 - Commutative: rearranging argument order doesn't affect output. Example: for
   any numbers `a` and `b`, `add(a, b)` equals `add(b, a)`
@@ -73,8 +73,8 @@ Follow these principles when writing property-based tests:
 - Transitivity: if `f(a, b)` and `f(b, c)`, then `f(a, c)`. Example: if
   `isAncestor(a, b)` and `isAncestor(b, c)`, then `isAncestor(a, c)`
 
-- Monotonic: if input increases (or decreases), output always changes in the
-  same direction. Example: sorting more elements never produces fewer elements
+- Monotonic: as input increases, output never decreases (or never increases).
+  Example: sorting more elements never produces fewer elements
 
 - Consistent ordering: if `a` comes before `b` in the input, the output keeps
   that order. Example: a stable sort never reorders equal elements relative to

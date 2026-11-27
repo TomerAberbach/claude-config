@@ -45,7 +45,7 @@ $ARGUMENTS
 6. Infer verification commands from the project's files (e.g. `package.json`,
    `Makefile`, CI config) and run them. If there are none, ask the user
 7. jj propagates the resolution to descendants of `@` automatically. Run
-   `jj log -r 'conflicts()'`; any conflicts that remain are distinct and need
+   `jj log -r 'conflicts()'`. Any conflicts that remain are distinct and need
    their own resolution
 
 # Reading conflict markers
@@ -72,5 +72,4 @@ side #2's version of the region
 
 The next jj command snapshots a wrong resolution. To get the conflict back, find
 the resolution's operation with `jj op log` and revert it with
-`jj undo <operation>`. With no argument, `jj undo` reverts the most recent
-operation.
+`jj op revert <operation>`. `jj undo` reverts the most recent operation.

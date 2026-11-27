@@ -25,15 +25,15 @@ the artifact (a proposal list).
 
 # Workflow
 
-1. Run `extract-prompts.sh` (in this skill's directory) with the project
-   directory as its argument, or `--all` for every project, writing its output
-   to a file in the scratchpad directory. It prints one tab-separated `project`,
-   `session id`, `timestamp`, `prompt` line per prompt, so `wc -l` gives the
-   prompt count and `cut -f2 | sort -u` the session count. Pass
-   `--max-chars 900` when the prompts are too long to read whole: it keeps each
-   request and marks how much it cut. For a pasted log or a plan, that is all
-   you need. Say in the report that you truncated. When the project has no
-   transcripts it exits with an error. Report that and stop
+1. Run `extract-prompts.sh` (in this skill's directory) with the absolute path
+   of the project directory as its argument, or `--all` for every project,
+   writing its output to a file in the scratchpad directory. It prints one
+   tab-separated `project`, `session id`, `timestamp`, `prompt` line per prompt,
+   so `wc -l` gives the prompt count and `cut -f2 | sort -u` the session count.
+   Pass `--max-chars 900` when the prompts are too long to read whole: it keeps
+   each request and marks how much it cut. For a pasted log or a plan, that is
+   all you need. Say in the report that you truncated. When the project has no
+   transcripts it exits with an error or prints nothing. Report that and stop
 2. Run `extract-actions.sh` (in this skill's directory) with the same argument,
    writing its output to a second file in the scratchpad directory. It prints
    one line per tool call, from the main thread and from the subagents a session
@@ -133,10 +133,15 @@ the calls that failed before they worked.
 Calls made inside a subagent are included, under the session that spawned them,
 so session counts cover both. Column 8 separates them.
 
+Column 9 is the command of a Bash call, the arguments of a Skill call, the
+pattern of a Grep or Glob call, and the prompt of an Agent call. It is empty for
+every other tool, including Read, Edit, and Write, whose path is in column 5.
+
 The extract runs to thousands of lines, so read counts before lines. Run each
 query below with `query-actions.sh` (in this skill's directory), passing the
-query name and the extract file. Read the top 30 rows each prints, then read
-column 9 for the few signatures that pass the threshold.
+query name and the extract file. All but `signature` and `agents` print their
+top 30 rows. Read those, then read column 9 for the few signatures that pass the
+threshold.
 
 - `sessions`: sessions spanned per signature. This is the primary table, because
   the threshold counts sessions
@@ -261,7 +266,8 @@ user never asked for these, so each one opens with the evidence:
 
 - The signature or sequence, and its counts: `N calls across M sessions`, plus
   `K failed` where any did
-- Two or three lines from column 9, quoted
+- Two or three lines from column 9, quoted, or from column 5 where column 9 is
+  empty
 - What the pattern indicates, in one line: the missing context, the missing
   wrapper, the step that failed
 - Coverage, remedy, and level, as above
@@ -271,6 +277,5 @@ Then the borderline list, one line each. Close with:
 - Candidates dropped as covered, one line each with what covers them
 - Action clusters merged into a prompt proposal, one line each
 - What the sample misses: prompts you could not classify, tool calls whose
-  signature was too coarse to cluster, the prompts written to subagents, which
-  the prompt extract excludes because the user did not write them, and other
-  projects' transcripts you did not read
+  signature was too coarse to cluster, and other projects' transcripts you did
+  not read

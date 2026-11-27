@@ -4,9 +4,9 @@ You are attempting this task for the first time, with no prior knowledge of this
 project. As you work, keep a friction log at `friction-log.md` in your working
 directory.
 
-Append each entry the moment the friction happens, before you recover. A log
-reconstructed at the end is a summary, and summaries lose the parts that
-mattered.
+Append each entry the moment the friction happens, before you recover, and fill
+in its `Cost` line once you have recovered. A log reconstructed at the end is a
+summary, and summaries lose the parts that mattered.
 
 Create the file even if you hit no friction. An empty log is a result; a missing
 one reads as a crashed run.

@@ -34,10 +34,10 @@ commit has no changes, ask the user which code to prune and stop.
      rename or extraction, then delete the comment. Keep the move small and
      local, and hand it to `stratify` as its own task if it grows beyond a
      single rename or extraction
-   - Read the body before resolving a doc comment narrower than the name above
-     it. A body that treats every input alike is general, so state the general
-     rule in the doc and drop the specific case. A body that handles one case is
-     specific. Rename it after that case
+   - Read the body before resolving a doc comment narrower than the name it
+     documents. A body that treats every input alike is general, so state the
+     general rule in the doc and drop the specific case. A body that handles one
+     case is specific, so rename the code after that case
 3. If you made changes, go back to step 1. A rename or an extraction moves code
    the earlier pass judged comments against. A rewording can leave a comment
    another rule then cuts

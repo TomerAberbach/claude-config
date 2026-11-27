@@ -7,7 +7,8 @@ argument-hint: '<what to audit, and against what standard>'
 ---
 
 Audit the given subject against a standard, check every item in scope, and
-report the findings. Report, don't fix.
+report the findings. Don't fix anything unless the arguments or a follow-up ask
+for it.
 
 # Target
 
@@ -35,8 +36,8 @@ no changes, ask the user what to audit and stop.
 
 1. State the standard: what property must hold for every item in scope? Derive
    it from the arguments, the project's conventions, or the relevant docs and
-   spec. If the arguments name a subject but no standard, propose one in a
-   sentence and continue with it, saying in the report that you chose it
+   spec. If the arguments name no standard, propose one in a sentence and
+   continue with it, saying in the report that you chose it
 2. Enumerate the population: list every item in scope by mechanical means (`rg`,
    a file glob, a manifest, a schema), not from memory. Record the count. See
    "Scoping the population"
@@ -47,10 +48,10 @@ no changes, ask the user what to audit and stop.
    checked with the reason
 5. Verify each failure before reporting it: re-read the item, and prefer running
    something (a test, a command, a query) over reasoning alone. Drop the
-   failures that don't hold up
-6. If nothing fails, report the scope and the clean result, then stop
-7. Report as in "Reporting". Don't fix anything unless the arguments or a
-   follow-up ask for it
+   failures this disproves, and mark the rest confirmed, or suspected where it
+   can't settle them
+6. Report as in "Reporting". If nothing failed, report the scope, the passing
+   result, and what was not checked
 
 # Scoping the population
 
@@ -65,11 +66,11 @@ fit:
 - Every requirement in a spec, checklist, or standard, mapped to where it's
   satisfied
 
+These aren't exhaustive. Reason from first principles when none fits cleanly.
+
 When the population is too large to check in full, say so and either narrow the
 scope with the user or state the sampling rule and its limits in the report.
 Never truncate silently.
-
-These aren't exhaustive. Reason from first principles when none fits cleanly.
 
 # Reporting
 

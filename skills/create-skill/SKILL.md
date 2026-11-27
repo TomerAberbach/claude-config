@@ -33,8 +33,8 @@ Arguments: $ARGUMENTS
      procedures, scripts, or conventions
 3. Decide the invocation model (see "Frontmatter")
 4. Read the one or two existing skills closest in shape to the new one and
-   mirror their structure and tone. Mirror the body. Frontmatter follows the
-   rules below
+   mirror the structure and tone of their bodies. Frontmatter follows the rules
+   below
 5. Draft the skill or the edits (see "Frontmatter" and "Body")
 6. Write the skill file and summarize the choices made (location, invocation
    model)
@@ -55,18 +55,15 @@ Pick exactly one invocation model:
   skill loads when matching files are touched. Description starts with "Use
   when..."
 
-The user can invoke a task or a command-only skill as a slash command and pass
-arguments, so always add an `argument-hint` (see "Other fields") and interpolate
-the arguments in the body (see "Body").
-
 Other fields:
 
 - `name`: kebab-case, matches the directory name
 - `description`: always a `|` block scalar (`description: |`, then the indented
   lines), however short. A plain scalar breaks on a `: ` anywhere inside it,
   since a `: ` parses as a nested mapping and fails to load the frontmatter
-- `argument-hint`: required for task and command-only skills. Text shown after
-  the command name, describing the expected arguments (e.g.
+- `argument-hint`: required for task and command-only skills, because the user
+  can invoke either as a slash command with arguments. Text shown after the
+  command name, describing the expected arguments (e.g.
   `'[file path or text to review]'`). Use `[...]` for optional arguments and
   `<...>` for required ones. Always quote it: an unquoted `[...]` parses as a
   list
@@ -130,12 +127,12 @@ before starting the next:
 1. `/refine-context`
 2. `/humanize`
 
-Run each pass in its own subagent, and give that subagent nothing but the path
-to the skill file and the instruction to run the one skill on it. Withhold the
-request that prompted the skill, the reasoning behind the draft, and the
-findings of earlier passes: each pass must read the file cold and judge it as a
-reader who has never seen it would, so gaps that seem filled by conversation
-context surface as gaps. Tell the subagent to be adversarial: assume the draft
-is unclear until the text proves otherwise.
+Run each pass in its own subagent. Give that subagent nothing but the path to
+the skill file, the instruction to run the one skill on it, and the instruction
+to be adversarial: assume the draft is unclear until the text proves otherwise.
+Withhold the request that prompted the skill, the reasoning behind the draft,
+and the findings of earlier passes: each pass must read the file cold and judge
+it as a reader who has never seen it would, so gaps that seem filled by
+conversation context surface as gaps.
 
 Report what each pass changed.

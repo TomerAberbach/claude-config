@@ -80,4 +80,4 @@ Arguments: $ARGUMENTS
 
 Rerunning `jj describe` replaces the whole description. To recover the previous
 one, find the describe operation with `jj op log` and revert it with
-`jj undo <operation>`.
+`jj op revert <operation>`.

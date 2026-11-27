@@ -6,7 +6,7 @@ description: |
 argument-hint: '[extra guidance or areas to focus on]'
 ---
 
-Add, update, or delete tests for changes made in the current `jj` commit.
+Add, update, or delete tests for the current `jj` commit or a named target.
 
 # Target
 
@@ -36,18 +36,18 @@ for and stop.
 2. Find the test files that import or reference the changed code. Create them if
    missing
 3. Run the relevant tests
-4. Examine failing tests and update them as necessary:
+4. Examine failing tests and resolve each one:
    1. Delete if no longer applicable
    2. Update if expectations are outdated
    3. Flag regressions to the user. Describe the changed behavior, the failing
-      test, and your hypothesis about why it's a bug. Ask how to proceed. Go
-      back to step 3 after making updates until all tests pass
+      test, and your hypothesis about why it's a bug. Ask how to proceed
+   4. After making updates, go back to step 3 until all tests pass
 5. Add tests for new behaviors
 6. Run the new tests
-7. Examine failing tests and update them as necessary:
+7. Examine failing tests and resolve each one:
    1. Update if there's a bug in the test
    2. Flag to the user if the tests caught a bug. Describe the behavior, the
-      failing test, and your hypothesis about why it's a bug. Ask how to
-      proceed. Go back to step 7 after making updates
+      failing test, and your hypothesis about why it's a bug. Ask how to proceed
+   3. After making updates, go back to step 6 until all tests pass
 8. If the project has a coverage command, run it. If new logic is not covered,
    go back to step 5

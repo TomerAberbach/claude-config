@@ -40,7 +40,8 @@ The glossary is `glossary.md` in the current working directory.
   domain-specific meaning
 - Skip the names of modules, classes, and generic programming constructs unless
   they have a domain-specific meaning
-- Stay inside the target
+- Edit only the target, except for confirmed glossary changes and confirmed
+  renames across the project
 
 # Workflow
 
@@ -56,11 +57,11 @@ The glossary is `glossary.md` in the current working directory.
      contradicts a definition or relationship, or shows that two glossary
      entries overlap or one entry covers two concepts. Propose a resolution
    - New term: a domain term absent from the glossary. Propose an entry
-4. If there is no glossary, every term is new. Skip to step 7 and propose a
+4. If there are no findings, tell the user and stop
+5. If there is no glossary, every term is new. Skip to step 7 and propose a
    complete glossary in the format under "Glossary format"
-5. If there are no findings, tell the user and stop
 6. Fix each alias in place, except where the term is also part of a conflict.
-   Leave those until the user resolves the conflict:
+   Leave such an alias until the user resolves the conflict:
    - In prose and comments, rewrite the sentence instead of substituting the
      word, because the phrasing around the old term may not fit the new one
    - For an identifier, search the project for references to it. If every
@@ -76,6 +77,8 @@ The glossary is `glossary.md` in the current working directory.
      "Glossary format". When a term replaces another, list the replaced term
      under aliases to avoid
    - Rewrite the target to match the updated glossary, as in step 6
+   - For a confirmed rename across the project, update every reference, and run
+     the covering tests or a typecheck
 9. Report what changed
 
 # Proposals

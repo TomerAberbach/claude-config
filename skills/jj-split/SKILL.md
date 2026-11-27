@@ -42,8 +42,10 @@ $ARGUMENTS
    - The verification commands you will run after each split
    - Ask for confirmation
 5. Split each commit except the last. After each split, edit the newly created
-   parent commit (`jj edit @-`) and run the verification commands
-6. Give every resulting commit a description with `jj describe`
+   parent commit (`jj edit @-`), run the verification commands, and return to
+   the remaining changes (`jj edit @+`) before the next split
+6. Give every resulting commit a description with
+   `jj describe <revision> -m '<description>'`
 7. After all splits, run `jj log -r 'ancestors(@, <commit count>)'` and show the
    resulting stack
 

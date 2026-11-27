@@ -22,8 +22,9 @@ $ARGUMENTS
 
 1. Read and understand the library structure
 2. Run relevant tests and note which ones already fail. Leave them failing
-3. Measure size
-4. Optimize
+3. Build and measure size (see "Tools")
+4. Optimize (see "Techniques"). Stop when no remaining technique is likely to
+   reduce size
 5. Rebuild
 6. Measure size and compare: if size didn't improve, then revert and go back to
    step 4

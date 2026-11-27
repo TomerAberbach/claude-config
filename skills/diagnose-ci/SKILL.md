@@ -51,7 +51,7 @@ the user which run to diagnose and stop.
    `gh run view --job <job-id> --log`. Quote the first real error, not the
    summary line that follows it
 4. Read the workflow file that defines the job at the commit the run used, not
-   at HEAD: `gh api repos/{owner}/{repo}/contents/<path>?ref=<sha>`. A
+   at HEAD: `gh api 'repos/{owner}/{repo}/contents/<path>?ref=<sha>'`. A
    `pull_request` run uses the merge commit, which you have not checked out
 5. Ask whether the failure is deterministic. Compare against earlier runs of the
    same workflow (`gh run list --workflow <file>`): does it fail every run, on

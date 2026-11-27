@@ -123,7 +123,7 @@ exhaustive. Cut a tic the rules don't cover when the same reasoning applies.
   provenance, owe, land, drive, clean. Swap in a plain and concrete candidate
   unless the word is the domain's own term for the thing
   - Bad: "git status is clean"
-  - Good: "git status show no changed files"
+  - Good: "git status shows no changed files"
   - Bad: "The record carries the evicted key"
   - Good: "The record contains the evicted key"
   - Good, where the domain uses the word: "The header carries the trace ID from

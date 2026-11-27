@@ -96,8 +96,8 @@ Rank sources by how directly they answer:
 
 For each claim record the tool, the URL or file path plus the line, and the
 version or commit when the tool's answer has changed across releases. A claim
-you can't attach a source to doesn't go in the report; it goes in the "couldn't
-verify" list.
+you can't attach a source to goes only in the report's coverage list, marked as
+unsourced.
 
 If web access fails or returns nothing usable, say so and report the reduced
 coverage. Never fill the gap from memory and present it as sourced.

@@ -32,7 +32,7 @@ Pick one from the arguments:
 - Update: an issue exists and the work changed what it should say. Edit it with
   `gh issue edit`
 - Judge a reply: a maintainer or another user responded. Assess the response and
-  draft an answer. Don't post it
+  draft an answer. Don't post it unless asked
 
 # Workflow
 
@@ -47,9 +47,9 @@ Pick one from the arguments:
    require filing the report elsewhere, such as a discussion, a private security
    advisory, or a support forum, tell the user and stop. The recent issues show
    the project's tone and which labels it uses
-3. Link the closest match the search found. If it is the same bug, say so and
-   stop. The search covers open and closed issues, so don't add a `--state` flag
-   to a search of your own
+3. In the draft, link the closest match the search found. If an issue other than
+   the target is the same bug, say so and stop. The search covers open and
+   closed issues, so don't add a `--state` flag to a search of your own
 4. Establish the facts in "What a report must contain". Mark as unverified
    anything you could not check. Never guess
 5. For a bug, reduce to a minimal reproduction per "Minimal reproduction". Run
@@ -61,10 +61,10 @@ Pick one from the arguments:
    skill's directory): `show-repo-file.sh <owner/repo> <path> [ref]` prints the
    file with line numbers and the permalink prefix, pinned to a commit, so the
    link stays correct after the file changes
-7. Run `/humanize` on the draft file in a subagent. Give the subagent nothing
-   but the file path and the instruction to run that one skill on it, so it
-   reads the draft cold. Tell the subagent to revise only the prose, leaving the
-   reproduction and every quoted output, error, and version untouched
+7. Run `/humanize` on the draft file in a subagent. Give the subagent only the
+   file path and the instruction to run that one skill on it, revising only the
+   prose and leaving the reproduction and every quoted output, error, and
+   version untouched. The subagent must read the draft cold
 8. Send the draft file with the SendUserFile tool and stop, unless the arguments
    ask you to post or edit. Never paste the draft into the reply: the file card
    shows the path, and the user reads the file. Never post a comment, close,

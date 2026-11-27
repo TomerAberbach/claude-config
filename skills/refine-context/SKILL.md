@@ -27,6 +27,8 @@ commit has no changes, ask the user what to refine and stop.
 
 # Iterate
 
+Take one question per iteration, and apply its edits before the next:
+
 - What are the ambiguities?
 - What are the internal contradictions?
 - Can any parts be merged?
@@ -34,7 +36,3 @@ commit has no changes, ask the user what to refine and stop.
 - Is the document specific?
 - Is the document concise?
 - What would the reader already know?
-
-# Apply
-
-- One question per iteration

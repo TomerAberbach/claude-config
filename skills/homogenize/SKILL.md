@@ -47,9 +47,8 @@ These aren't exhaustive. Reason from first principles when none fits cleanly.
 
 # Workflow
 
-1. Determine the dimension and the set from the arguments and conversation (see
-   "Target"). State both in one sentence before editing, so the user can catch a
-   wrong guess early
+1. Determine the dimension and the set as in "Target". State both in one
+   sentence before editing, so the user can catch a wrong guess early
 2. List every member with its current form. Search beyond the obvious files: a
    set defined by purpose (all error messages, all CLI flags, all section
    headings) is scattered
@@ -71,13 +70,12 @@ These aren't exhaustive. Reason from first principles when none fits cleanly.
 
 # Choosing the canonical form
 
-- Count first. When most members already agree, the majority form is canonical
-  unless the user said otherwise. Conforming the few to the many is the
-  smallest, safest change
-- On a tie, prefer the form that is clearest on its own terms: the one a
-  newcomer would understand without seeing the others
 - Follow the form the user prescribed even when it is the minority, and report
   the scale of the resulting change
+- Otherwise count. When most members already agree, the majority form is
+  canonical. Conforming the few to the many is the smallest, safest change
+- On a tie, prefer the form that is clearest on its own terms: the one a
+  newcomer would understand without seeing the others
 - If the best form needs vocabulary the project doesn't use consistently, stop
   and suggest `/reconcile-language` instead of splitting the project's
   vocabulary further

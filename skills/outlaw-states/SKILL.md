@@ -74,9 +74,10 @@ fits cleanly.
 5. Apply the tightenings one at a time. For each: reshape the type, update every
    construction and use site, and delete the guards and impossible branches the
    new type obsoletes. Run the typecheck and the covering tests before moving
-   on. If the language has no static types, encode the constraint in the
-   constructor (smart constructor, factory) so illegal construction fails at the
-   only place values are created, and verify with the tests
+   on, and see "Fixing mistakes" when a tightening goes wrong. If the language
+   has no static types, encode the constraint in the constructor (smart
+   constructor, factory) so illegal construction fails at the only place values
+   are created, and verify with the tests
 6. At each boundary that receives raw data (parsers, deserializers, request
    handlers), keep one validation step and change it to return the tightened
    type. Everything past the boundary should need no re-checking. If a
@@ -111,8 +112,8 @@ fits cleanly.
   fields that exist in that state.
   `{ state: 'loading' } | { state: 'ok', data: T } | { state: 'error', error: E }`
 - Closed sets for values typed as `string`: a union of literals or an enum
-  instead of `string`. The compiler now exhausts the cases `switch` used to
-  guard
+  instead of `string`. The compiler then checks that a `switch` covers every
+  case, so its "impossible" default branch can go
 - Types that prove validation ran: a branded or wrapped type (`ValidatedEmail`,
   `PositiveInt`) with its raw constructor private and a smart constructor that
   checks once and returns the tightened type or an error. Possession of the
