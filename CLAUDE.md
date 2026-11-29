@@ -63,6 +63,11 @@ Apply these rules to all tests you write, review, or modify.
 - Test behaviors, not functions. A single function may exhibit many behaviors,
   and a single behavior sometimes spans multiple functions
 - Test the public API only, not implementation details
+- Put a test in the test file of the implementation file it tests, beside the
+  tests of related behavior. Where a change spans several files, split its tests
+  among their test files. Where an implementation file has no test file, create
+  one named after it. NEVER create a test file for a theme or a single change,
+  including to avoid a merge conflict
 - Do not write redundant change detector tests. If the test would break for any
   change in the code under test, then it's likely a change detector test
 - Keep each test focused and independent of other tests unless you're testing an
