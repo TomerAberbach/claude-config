@@ -17,8 +17,7 @@
   only when they meet the same conditions, and target the follow-up edits
 - Don't load `/finish-commit` on your own for a prototype or experiment, for
   work the user will review before you continue, for a commit that contains only
-  prose, comments, formatting, dependency upgrades, or a fix of a few lines, or
-  inside a subagent
+  prose, comments, or formatting, or inside a subagent
 
 # Communication
 
