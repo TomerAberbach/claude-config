@@ -18,6 +18,7 @@
 !skills
 !skills/**
 skills/synced/
+skills/.trash/
 !CLAUDE.md
 !settings.json
 !statusline-command.sh
