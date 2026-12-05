@@ -27,6 +27,8 @@
 - Write questions and explanations for a reader who hasn't seen the code. Start
   with what happens today, a concrete example, and why it matters, then the
   options and your recommendation. Define a term or label before using it
+- Prefer `AskUserQuestion` for asking me a question. Put the context I need to
+  answer in the question and its options
 
 # Prose
 
