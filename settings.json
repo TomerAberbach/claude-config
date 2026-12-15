@@ -71,7 +71,9 @@
       "source": {
         "source": "github",
         "repo": "TomerAberbach/profiler-md",
-        "sparsePaths": [".claude-plugin"]
+        "sparsePaths": [
+          ".claude-plugin"
+        ]
       }
     }
   },
@@ -106,6 +108,7 @@
     ]
   },
   "effortLevel": "medium",
+  "fastMode": true,
   "showClearContextOnPlanAccept": true,
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
