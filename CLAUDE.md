@@ -1,6 +1,6 @@
 # Tools
 
-- `jj`, not `git`
+- `jj`, not `git`. If `jj` isn't installed, use `git`
 
 # Workflow
 
